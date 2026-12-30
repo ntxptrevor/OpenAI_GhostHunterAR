@@ -22,7 +22,7 @@ For paired play, load this release on both phones. Stand side by side, point bot
 
 Serve the static dist directory over HTTPS for camera and motion access. For local desktop play run `python3 -m http.server 8080 --directory dist --bind 127.0.0.1` and open http://localhost:8080. No build or dependency installation is needed.
 
-Run the tests with Node 24 from the repository root.
+After editing JavaScript or CSS, run `node refresh-assets.mjs` to update the import map. Run the tests with Node 24 from the repository root.
 
 ```sh
 for suite in *tests.mjs; do node "$suite" || exit 1; done

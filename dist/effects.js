@@ -1,3 +1,4 @@
+import {deploy} from './trap.js'
 import {stream} from './stream.js'
 import {emitter} from './gear.js'
 // The optical layer is drawn in CSS pixels. The shutter and the live HUD use the same frame.
@@ -146,85 +147,6 @@ function haunt(c,g,p,w,h,boss){
  }
  c.restore()
 }
-// Dual hinged lids, spring rail, ribbed tread and pressure lamps in perspective.
-function unit(c,open,red){
- const slit=32*open
- c.fillStyle='#090d12'
- for(let s of [-1,1])c.fillRect(s*44-8,10,16,13)
- face(c,[-62,3,-49,-20,49,-20,62,3,62,16,57,20,-57,20,-62,16],'#0c171e','#769298')
- face(c,[-61,2,61,2,61,15,-61,15],'#26383d','#688186')
- face(c,[-50,-18,50,-18,56,1,-56,1],'#050e15','#c1d4ce')
- if(open>.02){
-  c.fillStyle=red?'#ff5730':ice
-  c.fillRect(-slit,-13,slit*2,13)
- }
- for(let side of [-1,1]){
-  c.save();c.scale(side,1)
-  face(c,[39,-16,47,-16,54,1,47,1],'#71909a','#172427')
-  const a=1+open*48,b=-1-open*32,d=39+open*2
-  c.save()
-  face(c,[a,b,a*.86,b-17,d,-18,46,0],'#f7a72d','#050b0d')
-  c.clip();c.fillStyle='#10181c';c.rotate(.57)
-  for(let i=-55;i<70;i+=12)c.fillRect(i,-94,6,158)
-  c.restore()
-  line(c,a,b,46,0,'#ffdda3',1.2)
-  c.fillStyle='#081014';c.fillRect(27,5,27,8)
-  for(let i=0;i<6;i++)line(c,30+i*4,7,29+i*4,11,'#728282',1.7)
-  c.fillStyle='#9eacb1';c.fillRect(57,7,2,3)
-  c.restore()
- }
- c.fillStyle='#050b0f';c.fillRect(-20,4,40,10)
- for(let j=0;j<7;j++){
-  c.fillStyle=red?'#ff4925':j<5?ice:'#ffad47';c.fillRect(-16+j*5,7,3,4)
- }
-}
-function deploy(c,g,w,h,foot){
- const live=g.state==='trap',age=live?g.age:g.shot.age,fail=!live&&age>=.55
- const phase=live?1:clamp(age/.55)*(1-ease((age-.95)/.45))
- const x=mix(41,foot?.x??w*.5,phase),floor=foot?.y??h*.8,y=mix(h-86,floor,phase)-sin(PI*phase)*h*.18
- const scale=clamp(min(w,h)/365,.74,1.44)*mix(1.24,1,phase)
- const open=live?ease(age/.18)*(1-ease((age-1.67)/.24)):fail?.43*sin(PI*clamp((age-.55)/.4)):0
- c.save()
- c.translate(x,y)
- c.save();c.translate(0,(floor-y)*phase+21*scale);c.scale(1,.19)
- glow(c,0,0,111*scale,'#000000',.85);c.restore()
- if(live&&open>0){
-  const length=min(h*.68,655)*open
-  const width=min(w*.41,245)*open
-  c.save();c.globalCompositeOperation='lighter';c.globalAlpha=open
-  const beam=c.createLinearGradient(0,-length,0,0)
-  beam.addColorStop(0,'#2295ff00');beam.addColorStop(.55,'#48c5ff35');beam.addColorStop(1,'#82fffec4')
-  face(c,[-28,0,-width,-length,width,-length,28,0],beam)
-  for(let i=0;i<8;i++){
-   const dx=width*(i/3.5-1)
-   line(c,dx*.11,0,dx,-length,beam,1.7)
-  }
-  for(let i=0;i<49;i++){
-   const u=1-fract(i*.217+age*(.81+.4*seeds[i]))
-   const a=u*9+tween(i,age),radius=width*(.09+.7*u)
-   const px=cos(a)*radius,py=-length*u+sin(a)*radius*.15
-   c.globalAlpha=open*sin(PI*u)
-   line(c,px,py,px+sin(a)*9,py+11,ice,2)
-  }
-  c.globalAlpha=open
-  glow(c,0,-13,102*scale,'#17bbff',.9);glow(c,0,-13,48*scale,'#e5ffff')
-  c.restore()
- }
- c.rotate(-.4*(1-phase)+.29*sin(phase*TAU))
- c.scale(scale,scale)
- unit(c,open,fail)
- c.globalCompositeOperation='lighter'
- if(fail)glow(c,0,1,62,'#ff3919',.54)
- if(open>.1&&!fail)glow(c,0,-10,56,ice,open*.78)
- if(live&&age>1.81){
-  const q=clamp((age-1.81)/.44)
-  c.globalAlpha=1-q
-  glow(c,0,-5,85,ice,.7)
-  c.scale(1,.25);ring(c,0,0,60+140*q,0,TAU,ice,4)
- }
- c.restore()
-}
-function tween(i,t){return i*2.4+t*6}
 export function drawFX(c,g,p,w,h,opts={}){
  c.save();c.lineCap='round';c.lineJoin='round'
  if(p)haunt(c,g,p,w,h,opts.boss)

@@ -228,10 +228,13 @@ export class Survey{
    if(this.path.length>160)this.path.shift()
    this.path=this.path.filter(p=>dist(p,this)<14)
   }
-  if(!video||video.readyState<2||!(video.videoWidth&&video.videoHeight)||now-this.last<260||Math.abs(pitch)>54)return
+  // Take more keyframes during the short co-op sweep. Return to normal
+  // sampling once the landmark is locked. Matching thresholds stay fixed.
+  const scanning=this.levelScan&&this.levelTracking&&!this.levelAnchor
+  if(!video||video.readyState<2||!(video.videoWidth&&video.videoHeight)||now-this.last<(scanning?150:260)||Math.abs(pitch)>54)return
   const prior=this.keys.at(-1)
   const steady=prior&&steps===prior.steps&&Math.cos(prior.yaw-yaw)>.9995&&Math.abs(pitch-prior.pitch)<1.75
-  if(steady&&now-this.last<420)return
+  if(steady&&now-this.last<(scanning?265:420))return
   this.last=now
   const width=Math.max(48,Math.round(192*w/Math.max(w,h))),height=Math.max(48,Math.round(192*h/Math.max(w,h)))
   const vw=video.videoWidth,vh=video.videoHeight,scale=Math.max(width/vw,height/vh)

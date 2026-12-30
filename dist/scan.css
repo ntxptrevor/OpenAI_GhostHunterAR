@@ -105,3 +105,18 @@ body.xr #shutter,body.xr #hall,body.xr #camera{display:none!important}
 .rig-view .supply{position:absolute;inset:0;width:100%;height:100%}
 .rig-view .charge-test{display:none}
 .rig-view.demo .charge-test{display:block}
+/* Lock the reticle to the optical axis independently of the safe-area padding. */
+#field.scanning .scanAim{left:50%;top:50%;transform:translate(-50%,-50%)}
+#field #mapButton.level.large::after{
+ content:'≈1 m grid · □ landmark';
+ position:absolute;bottom:103%;white-space:nowrap;font:12px Mono;
+ background:#041115e8;color:#f2f7f7;padding:4px 8px;border-radius:4px
+}
+#field.scanning .scanReadout{max-height:calc(47dvh - env(safe-area-inset-bottom) - 12px);overflow-y:auto;pointer-events:auto;touch-action:pan-y}
+@media(max-height:390px) and (orientation:landscape){
+ #field.scanning .scanReadout{padding:7px 10px;gap:8px;grid-template-columns:minmax(0,1fr) 130px}
+ #field.scanning .scanTitle{font-size:18px}
+ #field.scanning .scanTip{font-size:14px;line-height:1.2}
+ #field.scanning .scanTrack{margin:4px 0}
+ #field.scanning .scanAim{width:54px}
+}

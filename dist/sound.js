@@ -1,3 +1,4 @@
+import {trapSound} from './trap.js'
 // One-shot instrument clicks, electrical arcs and noise effects. No microphone or music.
 export class Sound {
  constructor(){this.on=true;this.next=0;this.samples={};this.voices=[];this.pending=0;this.firing=false;this.chargeVoice=null}
@@ -143,9 +144,9 @@ export class Sound {
    case 'break':this.roar('low',.8,2.7);break
    case 'flee':s('noise',230,2400,.74,.5);break
    case 'stun':s('triangle',980,200,.65,.39);break
-   case 'throw':s('noise',330,2500,.5,.42);s('sine',145,40,.37,.5,.46);break
-   case 'miss':s('square',130,70,.26,.14);break
-   case 'trap':s('noise',200,2400,1.92,.5);s('triangle',73,1230,1.84,.5);s('noise',1500,350,.43,.85,1.75);s('sine',140,34,.44,.6,1.77);break
+   case 'throw':return trapSound(event,s)
+   case 'miss':return trapSound(event,s)
+   case 'trap':return trapSound(event,s)
   }
  }
  tick(g,firing){

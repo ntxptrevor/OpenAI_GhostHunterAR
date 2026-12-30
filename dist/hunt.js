@@ -94,7 +94,9 @@ export class Hunt {
   const edge=this.run.index%2?.71:.29
   // New waves start inside the current view. Never require another walk.
   const hide=hideout(this,null,edge,'first',ctx.w,ctx.h)
+  if(this.level)hide.spot=this.level
   enterPeek(this,hide)
+  if(this.level)this.anchor.z=this.level.z
   if(this.run.foe.boss)this.emit('boss')
  }
  startFight(scare){

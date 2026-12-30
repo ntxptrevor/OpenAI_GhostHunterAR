@@ -97,7 +97,7 @@ function drift(g,dt,ctx){
  const next=polar(v,az+sideways/D,r+radial)
  // Slow vertical hover independent of frame rate and of camera orientation.
  const flying=g.run?.index===1
- const goal=eye+(flying?.18:.044)*Math.sin(g.time*(flying?1.7:.81)+g.variant)
+ const goal=(g.level?.z??eye)+(flying?.18:.044)*Math.sin(g.time*(flying?1.7:.81)+g.variant)
  next.z=(a.z??eye)+clamp(goal-(a.z??eye),-(flying?.24:.034)*dt,(flying?.24:.034)*dt)
  g.anchor=next
  g.origin=angle(v,next)

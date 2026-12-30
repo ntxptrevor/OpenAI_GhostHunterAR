@@ -113,6 +113,9 @@ export class Arena{
    this.shot.age+=dt
    if(this.shot.ok&&this.shot.age>=.55){this.shot=null;this.setState('trap')}
    else if(this.shot.age>=1.4)this.shot=null
+   else if(!this.shot.ok&&this.shot.age>=.55&&!this.shot.rejected){
+    this.shot.rejected=true;this.emit('miss')
+   }
   }
  }
 }

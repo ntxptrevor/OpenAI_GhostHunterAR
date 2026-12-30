@@ -18,7 +18,7 @@ export class ScanUI{
      <div role="status" aria-atomic="true"><h2 class="scanTitle"></h2><p class="scanTip"></p></div>
     </div>
     <div class="scanNumbers"><span></span><span></span><span></span></div>
-    <button class="scanPlace" type="button" hidden><svg aria-hidden="true"><use href="#scan"/></svg>Place ghost</button>
+    <button class="scanPlace" type="button" hidden><svg aria-hidden="true"><use href="#scan"/></svg><span>Place ghost</span></button>
    </div>`
   const find=name=>root.querySelector('.scan'+name)
   for(const key of ['Title','Tip','Source','Sweep','Percent','Track','Place'])this[key]=find(key)
@@ -32,8 +32,9 @@ export class ScanUI{
  }
  show(){this.root.hidden=false}
  update(info={}){
-  const {ready,waiting,tracking,xr,canPlace,onPlace}=info
-  const place=!!(ready&&canPlace&&!waiting&&typeof onPlace==='function')
+  const {ready,waiting,tracking,xr,canPlace,onPlace,paired,locked}=info
+  text(this.Place.lastElementChild,paired?'Lock landmark':'Place ghost')
+  const place=!!(ready&&canPlace&&!locked&&!waiting&&typeof onPlace==='function')
   this.onPlace=place?onPlace:null
   this.Place.hidden=!place
   this.root.classList.toggle('canPlace',place)
@@ -45,11 +46,13 @@ export class ScanUI{
    this.Track.firstElementChild.style.width=progress+'%'
    text(this.Percent,progress+'%')
   }
-  text(this.Source,xr?'AR room scan':'Room scan')
-  text(this.Sweep,count(info.sweep)+'° swept')
-  text(this.Title,info.recovering?'Finding your position':waiting?'Waiting for partner':place?'Aim at the ghost’s spot':ready?'Room scanned':'Move your phone slowly')
+  text(this.Source,xr?'AR level map':'Level map')
+  text(this.Sweep,count(info.sweep)+(ready?'° swept':'° / 32°'))
+  text(this.Title,info.recovering?'Finding your position':paired&&locked?'Landmark locked':waiting?'Waiting for partner':place?(paired?'Center the same landmark':'Aim at the ghost’s spot'):ready?'Scan complete':'Sweep across the room')
   const fallback=place?'Center the target on an open spot.':ready?'Keep the phone steady.':tracking?'Turn slowly to include doorways and corners.':'Point at a well-lit wall with visible detail.'
-  text(this.Tip,waiting?'Keep your phone steady while your partner gets ready.':info.tip||fallback)
+  const tip=paired&&locked&&info.tip?info.tip:paired&&place?'Stand side by side. Aim both phones at the same chest-height landmark.':
+   waiting?'Keep your phone steady while your partner gets ready.':info.tip||fallback
+  text(this.Tip,tip)
   const values=[info.steps,info.points,info.walls],names=['step','point','wall']
   for(let i=0;i<3;i++){
    const n=count(values[i])

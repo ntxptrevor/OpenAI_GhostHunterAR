@@ -1,7 +1,7 @@
 // Two-device play via a manually exchanged, one-time WebRTC offer and answer.
 // No signaling service, external ICE servers, audio tracks or video tracks.
 const MAX_SDP=15000, MAX_TOKEN=21000, MAX_MESSAGE=8192
-const label='ghost-scanner-ar-v2'
+const label='ghost-scanner-ar-v3'
 const invalid=()=>new Error('Use the complete Ghost Scanner code from the other phone.')
 const noRoute=()=>new Error('No local route found. Connect both phones to the same Wi-Fi and avoid guest networks.')
 const cancelled=()=>new Error('Pairing cancelled.')
@@ -75,11 +75,12 @@ async function pack(type,sdp){
   try{bytes=await transform(bytes,new CompressionStream('deflate'));mode='Z'}catch{}
  }
  const body=btoa(String.fromCharCode(...bytes)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')
- return 'GS1'+(type==='offer'?'O':'A')+mode+'.'+body
+ return 'GS2'+(type==='offer'?'O':'A')+mode+'.'+body
 }
 async function unpack(type,text){
  if(typeof text!=='string'||text.length>MAX_TOKEN)throw invalid()
- const match=/^GS1([OA])([ZN])\.([a-zA-Z0-9_-]+)$/.exec(text.replace(/\s/g,''))
+ if(/^GS1/.test(text.trim()))throw Error('Reload the game on both phones and create a new code.')
+ const match=/^GS2([OA])([ZN])\.([a-zA-Z0-9_-]+)$/.exec(text.replace(/\s/g,''))
  if(!match||match[1]!== (type==='offer'?'O':'A'))throw invalid()
  if(match[2]==='Z'&&!globalThis.DecompressionStream)throw new Error('Open this game in a newer Safari version to read this pairing code.')
  try{

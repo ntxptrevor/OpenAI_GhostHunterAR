@@ -1,3 +1,4 @@
+import {levelOverlay} from './level.js'
 // A fixed-up 12 m diameter scope. All plotted observations use the player's world origin.
 const TAU = Math.PI * 2
 const scale = 24, range = 6, R = range * scale
@@ -109,13 +110,16 @@ function bogey(c,x,y,t){
 }
 export function radar(c,map={},headingDeg=0,enemies=[],t=0){
  map=map||{}
+ c.canvas?.parentElement?.classList?.toggle('level',!!map.levelScan)
  t=Number.isFinite(t)?Math.max(0,t):0
  const heading=Number.isFinite(headingDeg)?headingDeg*TAU/360:0
  const ox=valid(map)?map.x:0,oy=valid(map)?map.y:0
  c.save();c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,320,320)
  c.translate(160,160);c.lineJoin='round';c.lineCap='round'
  c.globalAlpha=1;c.globalCompositeOperation='source-over';c.setLineDash([])
- background(c);observations(c,map);player(c,heading,t)
+ background(c)
+ if(map.levelScan&&valid(map))levelOverlay(c,map,scale,R)
+ observations(c,map);player(c,heading,t)
  for(const p of enemies||[])if(valid(p))bogey(c,(p.x-ox)*scale,(oy-p.y)*scale,t)
  c.restore()
 }

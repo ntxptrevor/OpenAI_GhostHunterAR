@@ -1,6 +1,6 @@
 import {Run,FINAL,runMessage} from './roster.js'
 import {Arena,aim,clean,aligned} from './arena.js'
-import {Room,aimAt,screenAim} from './room.js'
+import {Room,aimAt,screenAim,validRange} from './room.js'
 import {ScanUI} from './scan.js'
 import {drawDuo} from './duofx.js'
 import {drawFX} from './effects.js'
@@ -23,7 +23,7 @@ export function lobby(panel,home,begin,auto=false){
   const launch=()=>{retired=true;begin('ar',new Duo(role,session))}
   panel('Two players · '+(role==='both'?'Shared screen':role===0?'P1 · Blue':'P2 · Orange'),'Scan your room',
     line('Allow the rear camera and motion. Slowly sweep your phone across the room and take a small step in a clear area. The blue pin shows your position.')+
-    line(role==='both'?'Aim at a clear spot and tap Place ghost. Hold both cannon buttons and slide to aim.':'Stand side by side. Both players should aim at the same open spot, then tap Place ghost. Each phone estimates its own map.')+
+    line(role==='both'?'Aim at a clear spot and tap Place ghost. Hold both cannon buttons and slide to aim.':'Stand side by side. Pick a fixed detail at chest height about three meters away. Center it on both phones and tap Lock landmark. Pause and rescan together if it drifts.')+
     line('Keep the beams apart. Swipe the trap up when the ghost is stunned.'),
     [['Start room scan',launch],['Cancel',cancel]],cancel)
  }
@@ -95,7 +95,7 @@ export function lobby(panel,home,begin,auto=false){
  }
  if(auto){connect(true);return}
  panel('Co-op','Two players',line('Move your phone slowly to scan your real room, then place the Wailer to begin nine encounters. Keep both beams on target for 3.4× stun power. Cross them and the blast halves both players’ remaining life.')+
-  line('Use one screen together, or open this game on two phones using the same Wi-Fi. Only game controls and match state are exchanged.'),
+  line('Use one screen together, or open this game on two phones using the same Wi-Fi. The phones share the estimated stage distance, controls and match state. Maps and camera images stay on each phone.'),
   [['Share one screen',choose],['Host on two phones',()=>connect(true)],['Join a host',()=>connect(false)]],cancel)
 }
 export class Duo{
@@ -103,6 +103,7 @@ export class Duo{
   this.role=role;this.link=session;this.both=role==='both'
   this.room=new Room();this.s=new Arena();this.aims=[aim(.46),aim(.54)];this.launch=null;this.event=0;this.packet=0
   this.touch=[null,null];this.wait=!this.both;this.remoteReady=!!session?.early
+  this.revision=0;this.peerCm=null;this.peerRange=null
   this.remotePause=false;this.localPause=true;this.lastReceived=performance.now()
   this.listeners=new AbortController()
   if(session){
@@ -116,10 +117,27 @@ export class Duo{
   this.logged??=0
  }
  get run(){return this.s.run}
+ calibration(){
+  return {rev:this.revision,cm:this.room.lock?.cm??null,range:this.room.shared?.range??null}
+ }
+ resetAlignment(revision){
+  this.revision=revision;this.remoteReady=false;this.peerCm=this.peerRange=this.peerProof=null
+  this.room.reset();this.wait=true;this.remote=null;this.launch=null;this.packet=-Infinity
+  this.aims=[aim(.46),aim(.54)]
+  if(this.ui){this.scan(true);this.clearRoom=true}
+ }
  receive(d){
   if(!d||typeof d!=='object')return
+  if(d.quit===true){this.disconnected=true;return}
+  const a=d.cal
+  if(!a||!Number.isSafeInteger(a.rev)||a.rev<this.revision||a.rev>this.revision+1||
+     a.cm!==null&&!validRange(a.cm)||
+     a.range!==null&&(!validRange(a.range)||!a.range||a.cm===null))return
+  if(a.rev>this.revision)this.resetAlignment(a.rev)
+  if(this.peerCm!==null&&a.cm!==this.peerCm)return
+  if(a.range!==null&&this.room.shared&&a.range!==this.room.shared.range)return
+  this.peerCm=a.cm;this.peerRange=a.range
   this.lastReceived=performance.now()
-  if(d.quit){this.disconnected=true;return}
   if('ready' in d)this.remoteReady=d.ready===true
   if('paused' in d)this.remotePause=!!d.paused
   if(this.role===0&&d.input){this.peerProof=d.proof;this.remoteAt=this.lastReceived;this.remote=clean(d.input);if(d.toss&&!this.wait&&this.remoteReady)this.launch=1}
@@ -174,7 +192,7 @@ export class Duo{
  }
  pause(flag){
   this.localPause=flag;this.release()
-  this.link?.send({ready:!!this.room.anchor,paused:flag})
+  this.link?.send({ready:!!this.room.anchor&&!!this.room.view?.tracking,paused:flag,cal:this.calibration()})
  }
  close(){
   this.ui?.close();this.release();this.listeners.abort()
@@ -193,8 +211,8 @@ export class Duo{
   else this.ui.hide()
  }
  rescan(){
-  this.room.reset();this.wait=true;this.remote=null;this.scan(true)
-  this.link?.send({ready:false,paused:this.localPause})
+  this.resetAlignment(this.revision+1)
+  this.link?.send({ready:false,paused:this.localPause,cal:this.calibration()})
  }
  toss(){
   if(this.wait||this.s.shot||this.scanning)return
@@ -202,7 +220,16 @@ export class Duo{
  }
  frame(now,dt,w,h,c,model,dpr,audio,view){
   const room=this.room,s=this.s
+  if(this.clearRoom){audio.clear?.();model.render(null,w,h,dpr,false);this.clearRoom=false}
   const scan=room.observe(dt,view)
+  if(!this.both){
+   if(room.lock&&this.peerCm!==null)room.align(this.peerCm)
+   scan.paired=true;scan.locked=!!room.lock
+   if(scan.canPlace)scan.tip='Stand side by side. Center the same fixed detail at chest height on both phones.'
+   if(room.lock&&view.tracking)scan.tip='Keep the landmark centered until both phones lock.'
+  }
+  view.map.levelAnchor=room.anchor;view.map.levelCandidate=room.candidate
+  view.map.levelScan=true;view.map.levelSweep=room.sweep;view.map.levelTracking=view.tracking
   const run=this.run
   if(run&&model.prepared!==run.seed&&!model.lost&&now>=(this.retryAt||0)){
    this.retryAt=now+3000
@@ -211,7 +238,7 @@ export class Duo{
   const proven=!!run&&!model.lost&&model.prepared===run.seed
   const ready=!!room.anchor&&view.tracking&&(!this.inCampaign||!!run)&&(!run?.final||proven)
   if(this.link&&this.remoteReady&&!this.remotePause&&now-this.lastReceived>35000)this.disconnected=true
-  const waiting=!this.both&&(!this.remoteReady||this.remotePause||now-this.lastReceived>2300)
+  const waiting=!this.both&&(!room.shared||this.peerRange!==room.shared.range||!this.remoteReady||this.remotePause||now-this.lastReceived>2300)
   this.wait=!ready||waiting
   if(this.remote&&(now-this.remoteAt>250||waiting)){
    this.remote=null
@@ -224,7 +251,7 @@ export class Duo{
    this.launch=null
   }
   if(this.link&&(now-this.packet>48||this.launch!==null||['lost','won'].includes(s.state))){
-   this.link.send({ready,paused:false,...(this.role===1?{input:inputs[1],proof:proven?run.seed:null,toss:!this.wait&&this.launch!==null}:{game:s})})
+   this.link.send({ready,paused:false,cal:this.calibration(),...(this.role===1?{input:inputs[1],proof:proven?run.seed:null,toss:!this.wait&&this.launch!==null}:{game:s})})
    this.packet=now;this.launch=null
   }
   if(run&&run.caught>this.logged){
@@ -235,9 +262,9 @@ export class Duo{
   if(['won','lost'].includes(s.state))return s.state
   if(this.wait){
    if(!this.scanning){this.scan(true);audio.clear?.();model.render(null,w,h,dpr,false)}
-   this.ui.update({...scan,waiting:ready,steps:view.xr?Math.round(room.walked/.64):view.steps-room.baseSteps,
+   this.ui.update({...scan,waiting:ready||!!room.lock&&view.tracking,steps:view.xr?Math.round(room.walked/.64):view.steps-room.baseSteps,
     points:view.map.points.length,walls:view.map.walls.length,xr:view.xr,
-    onPlace:()=>{if(!this.localPause&&room.place())this.packet=-Infinity}})
+    onPlace:()=>{if(!this.localPause&&(this.both?room.place():room.lockLandmark()))this.packet=-Infinity}})
    return 'scan'
   }
   if(this.scanning){this.scan(false);audio.init?.();if(!this.started)audio.play('rush');this.started=true}

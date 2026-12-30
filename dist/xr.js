@@ -18,7 +18,7 @@ export class RoomXR {
  _reset(){
   this.ready=false
   this.x=this.y=this.heading=this.pitch=0
-  this.eyeHeight=1.5;this.focal=1
+  this.eyeHeight=1.5;this.focal=1;this.focalY=null
   this.points=[];this.spots=[];this.walls=[];this.path=[]
   this._origin=null;this._floor=null;this._sampleAt=-Infinity;this._planeAt=-Infinity
  }
@@ -128,6 +128,8 @@ export class RoomXR {
   this.pitch=Math.atan2(-m[9],h)*deg
   const f=pose.views[0]?.projectionMatrix[0]*.5
   if(Number.isFinite(f)&&f>0)this.focal=f
+  const fy=pose.views[0]?.projectionMatrix[5]*.5
+  this.focalY=Number.isFinite(fy)&&fy>0?fy:null
   const eye=m[13]-(this._floor??0)
   if((this._floor!==null||this._hasFloor)&&eye>.3&&eye<2.8)this.eyeHeight=eye
   if(!this.path.length||dist(this.path.at(-1),pos)>.13){

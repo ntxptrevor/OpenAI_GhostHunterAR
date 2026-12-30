@@ -1,3 +1,5 @@
+import {LevelScan} from './solo-level.js'
+import {previewFrame,previewTrap} from './trap.js'
 import {Run,FINAL,roster,decorate,seed32} from './roster.js'
 import {testStream} from './stream.js'
 import './splash.js'
@@ -20,7 +22,7 @@ const $=id=>document.getElementById(id),app=$('app'),video=$('camera')
 const fx=$('fx'),c=fx.getContext('2d'),spirit=$('spirit'),rc=$('radar').getContext('2d')
 const audio=new Sound(),sensors=new Sensors(video),model=new Specter(spirit)
 const hall=new Image(),mantle=$('mantle'),armor=new Mantle(mantle)
-let xr=null,immersive=false
+let xr=null,immersive=false,levelScan=null
 RoomXR.supported().then(ok=>{immersive=ok})
 function leaveXR(){
  const session=xr;xr=null;session?.close()
@@ -192,17 +194,25 @@ function bestiary(index=0,done=hide,seed=seed32()){
  })
 }
 $('collection').onclick=()=>bestiary()
+function trapGuide(){
+ panel('Equipment · TC-02','Capture trap',
+  '<div class="rig-view"><canvas id="trapView" width="720" height="430" aria-label="Capture trap with paired hinged doors and a charge meter" style="display:block;width:100%;height:100%"></canvas></div>'+
+  '<p>Stun the ghost, center it, then swipe the trap switch up. Blue arcs pull it in. Green means sealed. If the lamp turns red, line up another throw.</p>',
+  [['Test trap',e=>previewTrap($('trapView'),audio,e.currentTarget)],['Back',guide]],guide)
+ previewFrame($('trapView').getContext('2d'),null)
+}
 function guide(){
  panel('Ghost Scanner','Field guide',`
  <button class="loadout" id="viewBook"><svg class="best-icon"><use href="#ghost"/></svg><span>Bestiary<small>Inspect and fight all nine creatures</small></span></button>
  <button class="loadout" id="viewRig"><img width="46" height="58" src="pack.webp" alt=""><span>Proton pack<small>Inspect gear & test beam</small></span><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
+ <button class="loadout" id="viewTrap"><svg width="46" height="42" viewBox="0 0 24 24" style="margin:0" aria-hidden="true"><use href="#case"/></svg><span>Capture trap<small>Test the doors and containment field</small></span><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
  <label class="setting">Animate menu ghost<input type="checkbox" id="floatGhost"></label>
  <p>Each round has two spirits and a boss. Hold the beam on target during a red warning to block damage. Cyan means you’re protected. Trapping a boss restores up to 18 HP.</p>
- <p><b>Start hunt</b> uses the rear camera. Walk slowly in a clear area. Log 36 movement counts and follow the orange marker twice. Hold still to record an EMF spike and a cold spot.</p>
+ <p><b>Start hunt</b> uses the rear camera. Choose Quick room scan to map a level and place a spirit, or Full sweep to investigate two traces. Walk slowly in a clear area. Log 36 movement counts and follow the orange marker twice. Hold still to record an EMF spike and a cold spot.</p>
  <p><b>Tap the minimap</b> to expand. Blue marks you and the direction you face. Orange marks a signal or ghost. Look at a doorway from different positions. With motion enabled, matched camera features and estimated strides sketch the layout. Blank areas are unknown. Never navigate by this map.</p>
  <p><b>Watch the edges.</b> After 5–10 active minutes and both traces, stop walking. Turn your phone or drag to aim. Quick Hunt skips walking and uses a 20-second hallway scan.</p>
  <p><b>Hold Proton Cannon</b> with the ghost centered. Once stunned, slide the bottom-left switch up when it glows blue. You have eight seconds.</p>
- <p><b>AR Overlay</b> puts the boss on one willing friend. <b>Two players</b> opens a room scan. Pan 32° or more and step slowly in a clear space. Both phones should aim at the same spot and tap Place ghost. Pause to scan again if it drifts. Don’t cross the beams!</p>
+ <p><b>AR Overlay</b> puts the boss on one willing friend. <b>Two players</b> opens a room scan. Pan 32° or more and step slowly in a clear space. Stand side by side, center the same chest-height feature on both phones and tap Lock landmark. On a shared screen, tap Place ghost. Pause to scan again if it drifts. Don’t cross the beams!</p>
  <p>Tap the white shutter for a photo. Hold to record up to 45 seconds with game audio. Ask before recording anyone.</p>
  <p class="fine">Readings are simulated. Keep clear of stairs and traffic. Keyboard controls use arrows, Space, T and Escape.</p>`+option,[['Try quick hunt',()=>begin('quick')],['Back',hide]],hide)
  const toggle=$('floatGhost')
@@ -210,6 +220,7 @@ function guide(){
  toggle.disabled=motionPref.matches
  if(toggle.disabled)toggle.parentElement.firstChild.textContent='Menu motion off in device settings'
  toggle.onchange=()=>{$('home').toggleAttribute('data-still',!toggle.checked);save('float',toggle.checked)}
+ $('viewTrap').onclick=trapGuide
  $('viewRig').onclick=()=>equipment(guide)
  $('viewBook').onclick=()=>bestiary(0,guide)
  settings()
@@ -235,8 +246,9 @@ function back(){
  if(document.hidden){pauseMenu();return}
  if(mode!=='quick'&&!xr&&!sensors.live){
   if(duo){duo.rescan();survey=new Survey();g.steps=g.heading=0;clearScene()}
+  if(mode==='level'&&g.state!=='trap')scanLevel()
   const id=++token;loading('Restarting camera')
-  sensors.open(g,{requireRear:!!duo}).then(ok=>{if(ok&&token===id)back()}).catch(()=>{if(token===id)cameraError(mode)})
+  sensors.open(g,{requireRear:!!duo||mode==='level'}).then(ok=>{if(ok&&token===id)back()}).catch(()=>{if(token===id)cameraError(mode)})
   return
  }
  hide();audio.init();active=true;duo?.pause(false);then=performance.now();sensors.active=!xr&&mode!=='quick'
@@ -246,10 +258,24 @@ function back(){
 function pauseMenu(){
  if(!g)return
  freeze()
- panel('Scanner paused','Hunt paused',paragraph('The clock and the ghost will wait for you.')+option,[['Resume hunt',back],['Proton pack',()=>equipment(pauseMenu)],...(duo?[['Rescan room',()=>{duo.rescan();clearScene();back()}]]:[['Restart hunt',()=>begin(mode,null,g.run?.practice??null)]]),['End hunt',home]],back,'pause')
+ panel('Scanner paused','Hunt paused',paragraph('The clock and the ghost will wait for you.')+option,[['Resume hunt',back],['Proton pack',()=>equipment(pauseMenu)],...(mode==='level'&&g.state!=='trap'?[['Rescan room',()=>{scanLevel();back()}],['Play in hallway',()=>begin('quick')]]:duo?[['Rescan room',()=>{duo.rescan();if(!xr)survey=new Survey();clearScene();back()}]]:[['Restart hunt',()=>begin(mode,null,g.run?.practice??null)]]),['End hunt',home]],back,'pause')
  settings()
 }
+function scanLevel(){
+ levelScan?.close()
+ levelScan=new LevelScan()
+ g.state='scan';g.interrupted=false;g.viewer=null;g.anchor=null;g.level=null;g.steps=0
+ p=null;survey=new Survey()
+ $('field').classList.add('scanning')
+ $('field').classList.remove('inRun','combat')
+ $('encounter').hidden=true
+ $('mapButton').classList.remove('large')
+ $('mapButton').setAttribute('aria-expanded','false')
+ $('clock').textContent=clock(g.time)
+ clearScene()
+}
 function cleanup(){
+ levelScan?.close();levelScan=null
  token++;freeze();leaveXR();duo?.close();duo=null;survey=null;audio.clear();sensors.stop();tracking?.close();tracking=null
  g=null;p=null;mode='';$('encounter').hidden=true;$('field').classList.remove('inRun','duo','split','combat','scanning')
  armor.render(null,w,h,dpr)
@@ -301,7 +327,7 @@ async function begin(kind,party=null,practice=null){
  }
  else{hall.src='hall.webp';panel('Ghost Scanner','Opening the hall',paragraph('Tuning the scanner…'),[['Cancel',home]],home,'loading')}
  const cam=xr?xr.open(app,()=>{if(id===token&&xr)cameraError('xr')}).then(()=>true).catch(()=>false)
-  :live?sensors.open(g,{requireRear:!!duo}).catch(()=>false):Promise.resolve(true)
+  :live?sensors.open(g,{requireRear:!!duo||mode==='level'}).catch(()=>false):Promise.resolve(true)
  loadArt()
  const vision=tracking?tracking.load().then(()=>true).catch(()=>false):Promise.resolve(true)
  const [ok,art,body]=await Promise.all([cam,modelReady,vision])
@@ -330,6 +356,7 @@ async function begin(kind,party=null,practice=null){
   $('fight').hidden=false;$('sweep').hidden=true;$('heading').hidden=true
   $('mode').textContent=duo.both?'Co-op':duo.role===0?'P1':'P2'
  }
+ if(mode==='level'){scanLevel();$('mode').textContent='Level'}
  lastHud=lastRadar=-100;hallX=hallY=0;resize();model.render(null,w,h,dpr,false);back()
 }
 function won(){
@@ -348,7 +375,9 @@ function resultPanel(){
   ...(practice?[['Bestiary',()=>{home();bestiary(run.index)}]]:[]),['Main menu',home]],home,'won')
 }
 function coopMenu(){home();lobby(panel,home,begin)}
-$('coop').onclick=coopMenu;$('start').onclick=()=>begin('live');$('quick').onclick=()=>begin('quick');$('help').onclick=guide
+$('coop').onclick=coopMenu;$('start').onclick=()=>panel('Live AR','Start hunt',
+ paragraph('Scan a nearby doorway to build a level map, or take 5–10 minutes to follow two signals. Room estimates stay on this device. Keep clear of obstacles.'),
+ [['Quick room scan',()=>begin('level')],['Full sweep',()=>begin('live')],['Back',hide]],hide);$('quick').onclick=()=>begin('quick');$('help').onclick=guide
 $('friend').onclick=$('ar').onclick=bossDialog
 function background(){if(xr)return;if(active)pauseMenu();if(dialogKind==='loading')home();sensors.stop()}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)background()})
@@ -367,9 +396,9 @@ function pose(now){
 function updateRadar(now,target){
  if(now-lastRadar<50)return
  lastRadar=now
- const enemies=duo?(duo.world?[duo.world]:[]):dots(g,survey,target,w,h)
+ const enemies=levelScan?[]:duo?(duo.world?[duo.world]:[]):dots(g,survey,target,w,h)
  radar(rc,survey,g.heading,enemies,now*.001)
- $('mapNote').textContent=g.quick?'Training hall':xr?'AR map':survey.walls.length?'Estimated layout':survey.points.length?'Mapping room':sensors.tracking?'Scanning room':'Motion unavailable'
+ $('mapNote').textContent=survey.levelScan&&!survey.levelTracking?'Tracking paused':g.quick?'Training hall':xr?'AR map':survey.walls.length?'Estimated layout':survey.points.length?'Mapping room':sensors.tracking?'Scanning room':'Motion unavailable'
 }
 function render(now,dt){
  if(xr)g.heading=xr.heading
@@ -388,6 +417,27 @@ function render(now,dt){
    }
   }
  }
+ if(mode==='level'){
+  survey.levelTracking=sensors.tracking
+  if(!levelScan&&!sensors.tracking&&g.state!=='trap'){
+   if(!g.interrupted){
+    g.interrupted=true;input.release();audio.clear();clearScene()
+    $('status').textContent='Tracking paused'
+    $('hint').textContent='Point at a well-lit feature or pause to rescan.'
+    $('beam').disabled=$('trap').disabled=true
+   }
+   updateRadar(now,null);return
+  }
+  if(g.interrupted){g.interrupted=false;lastHud=-Infinity}
+ }
+ if(levelScan){
+  levelScan.frame(g,survey,dt,()=>{
+   levelScan=null;$('field').classList.remove('scanning')
+   $('mapButton').classList.remove('large');$('mapButton').setAttribute('aria-expanded','false')
+   input.release();lastHud=-Infinity
+  })
+  updateRadar(now,null);return
+ }
  if(duo){
   if(duo.disconnected){
    home();panel('Two players','Link closed',paragraph('Your partner left or the Wi-Fi link dropped.'),[['Pair again',coopMenu],['Main menu',home]],home);return
@@ -396,7 +446,7 @@ function render(now,dt){
   const focal=xr?xr.focal*w:.74*Math.max(vw,vh)*Math.max(w/vw,h/vh)
   const phase=duo.frame(now,dt,w,h,c,model,dpr,audio,{
    map:survey,scare,record,xr:!!xr,heading:g.heading,pitch:xr?xr.pitch:sensors.pitch,
-   tracking:xr?xr.ready:sensors.tracking,steps:g.steps,focal
+   tracking:xr?xr.ready:sensors.tracking,steps:g.steps,focal,focalY:xr?.focalY?xr.focalY*h:focal
   })
   g.time=duo.s.time;g.state=phase;$('clock').textContent=clock(g.time)
   updateRadar(now,null)
@@ -420,7 +470,7 @@ function render(now,dt){
  p=pose(now)
  const firing=input.firing()&&g.state==='hunt'
  const hit=firing&&beamHit(p,{x:w*.5,y:h*.46})
- g.tick(dt,{pose:p,w,h,hit,firing,kingReady:!!g.run&&model.prepared===g.run.seed&&!model.lost,map:mode==='live'?survey:null,edge:g.quick?.235:sensors.edge,scare})
+ g.tick(dt,{pose:p,w,h,hit,firing,kingReady:!!g.run&&model.prepared===g.run.seed&&!model.lost,map:mode==='live'||mode==='level'?survey:null,edge:g.quick?.235:sensors.edge,scare})
  if(g.state==='lost'){
   const run=g.run,kind=mode
   freeze();sensors.stop();audio.clear()

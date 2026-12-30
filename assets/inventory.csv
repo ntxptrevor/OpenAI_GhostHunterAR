@@ -23,6 +23,8 @@ Characters/Concepts/Costume.png,2654473
 Characters/Concepts/Ghost-Bear.png,2602782
 Characters/Concepts/Ghost-Costume.png,2279994
 Characters/Midboss/joints.json,1551
+Characters/Midboss/mandonlax.glb,3085504
+Characters/Midboss/ratchet-maw.glb,3543380
 Characters/Midboss/shell.bin,327632
 Characters/Models/Diadem.glb,959004
 Characters/Models/Gravewarden.glb,465152
@@ -76,8 +78,8 @@ Characters/Profiles/Hollow-Stag.json,737
 Characters/Profiles/Pale-Widow.json,743
 Characters/Profiles/Wailer.json,700
 Characters/Profiles/Wire-Oracle.json,756
-Characters/Profiles/mandonlax.json,418
-Characters/Profiles/ratchet-maw.json,419
+Characters/Profiles/mandonlax.json,464
+Characters/Profiles/ratchet-maw.json,467
 Characters/cover.png,2404725
 Characters/cover.webp,263646
 Characters/iron.png,3798118
@@ -102,6 +104,9 @@ Sound/Rendered/flee.wav,73292
 Sound/Rendered/gear.wav,86732
 Sound/Rendered/impact.wav,48332
 Sound/Rendered/laser.wav,45452
+Sound/Rendered/mechanical-miss.wav,34638
+Sound/Rendered/mechanical-throw.wav,52878
+Sound/Rendered/mechanical-trap.wav,216078
 Sound/Rendered/midboss-miss.wav,27212
 Sound/Rendered/midboss-throw.wav,81932
 Sound/Rendered/midboss-trap.wav,214412
@@ -128,7 +133,7 @@ Sound/Runtime/charge.mp3,71468
 Sound/Runtime/dragon.mp3,110803
 Sound/Runtime/low.mp3,87884
 Sound/Runtime/warrior.mp3,97004
-Sound/cue-map.json,40290
+Sound/cue-map.json,44024
 Source/Integrated/Trap.patch,21245
 Source/Integrated/dist/arena.js,5155
 Source/Integrated/dist/creatures.js,4082
@@ -186,7 +191,11 @@ Weapons/Legacy/Trap-Capture.png,234530
 Weapons/Legacy/Trap-Closed.png,29473
 Weapons/Legacy/Trap-Miss.png,37641
 Weapons/Legacy/Trap-Open.png,33673
-Weapons/Models/Capture-Trap.glb,1994836
+Weapons/Mechanical/Locked.png,55865
+Weapons/Mechanical/Pull.png,273760
+Weapons/Mechanical/Rejected.png,59350
+Weapons/Mechanical/Set.png,46169
+Weapons/Models/Capture-Trap.glb,1994788
 Weapons/Models/Proton-Cannon.glb,5031824
 Weapons/Models/Proton-Pack.glb,3028448
 Weapons/Trap/Casting.png,77883
@@ -201,4 +210,4 @@ Weapons/pack.png,1477667
 Weapons/pack.webp,202490
 Weapons/rod.png,974329
 Weapons/rod.webp,145022
-index.html,49944
+index.html,51878

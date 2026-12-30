@@ -10,5 +10,6 @@
   "skin": 1,
   "portrait": "Characters/Portraits/ratchet-maw.webp",
   "mesh": "Characters/Midboss/shell.bin",
-  "rig": "Characters/Midboss/joints.json"
+  "rig": "Characters/Midboss/joints.json",
+  "glb": "Characters/Midboss/ratchet-maw.glb"
 }

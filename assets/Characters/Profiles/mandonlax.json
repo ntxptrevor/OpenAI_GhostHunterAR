@@ -10,5 +10,6 @@
   "skin": 0,
   "portrait": "Characters/Portraits/mandonlax.webp",
   "mesh": "Characters/Midboss/shell.bin",
-  "rig": "Characters/Midboss/joints.json"
+  "rig": "Characters/Midboss/joints.json",
+  "glb": "Characters/Midboss/mandonlax.glb"
 }

@@ -12,7 +12,7 @@ article{border:1px solid #293841;border-radius:9px;background:#0e191f;overflow:h
 <p>Play the full throw and capture, or drag the slider to inspect the doors, field and lock. The green lamp confirms a successful seal.</p>
 <div class="links"><a href="Weapons/Models/Capture-Trap.glb">Animated GLB</a><a href="Weapons/Trap/Open.png">Open PNG</a><a href="Sound/Rendered/trap-cycle.wav">WAV</a><a href="Source/Integrated/dist/trap.js">Code</a></div></div>
 <div class="bench"><canvas id="trapCanvas" width="1080" height="645" aria-label="Trap demonstration"></canvas><div class="bar"><button id="fire">▶ Test trap</button><input id="scrub" aria-label="Capture timeline" type="range" min="0" max="2800" step="1" value="0"><output id="phase">Ready</output></div></div></section>
-<h2 id="cast">Campaign</h2><p>Six spirits and three bosses in encounter order. Each profile includes its attack, hit points dealt and beam time needed to stun it.</p>
+<h2 id="cast">Campaign</h2><p>Six spirits and three bosses in encounter order. Profiles list attack damage in HP and the seconds of beam contact needed to stun each opponent.</p>
 <div class="grid main">
 <article style="--glow:#58deea"><a class="art" href="Characters/Portraits/Wailer.png"><img loading="lazy" src="Characters/Portraits/Wailer.png" alt="Wailer"></a><div class="data"><small>01 / Spirit</small><h3>Wailer</h3><p>Howl · 8 HP · 1.8 s<br>A drifting shroud. Keep the chest in the crosshair to stop its howl.</p><div class="links"><a href="Characters/Portraits/Wailer.png">png</a><a href="Characters/Campaign/Wailer.glb">glb</a><a href="Characters/Profiles/Wailer.json">Profile</a></div></div></article>
 <article style="--glow:#ae66ef"><a class="art" href="Characters/Portraits/Gazer.png"><img loading="lazy" src="Characters/Portraits/Gazer.png" alt="Gazer"></a><div class="data"><small>02 / Spirit</small><h3>Gazer</h3><p>Eye pulse · 10 HP · 2.25 s<br>Its wings lift the eye in short arcs. Track it through the turn to interrupt its pulse.</p><div class="links"><a href="Characters/Portraits/Gazer.png">png</a><a href="Characters/Campaign/Gazer.glb">glb</a><a href="Characters/Profiles/Gazer.json">Profile</a></div></div></article>
@@ -24,11 +24,12 @@ article{border:1px solid #293841;border-radius:9px;background:#0e191f;overflow:h
 <article style="--glow:#f3559b"><a class="art" href="Characters/Portraits/Wire-Oracle.png"><img loading="lazy" src="Characters/Portraits/Wire-Oracle.png" alt="Wire Oracle"></a><div class="data"><small>08 / Spirit</small><h3>Wire Oracle</h3><p>Arc flash · 18 HP · 3.2 s<br>Focusing lenses and live cables surround the core. Pin the central lens to ground its charge.</p><div class="links"><a href="Characters/Portraits/Wire-Oracle.png">png</a><a href="Characters/Campaign/Wire-Oracle.glb">glb</a><a href="Characters/Profiles/Wire-Oracle.json">Profile</a></div></div></article>
 <article style="--glow:#ff3e24"><a class="art" href="Characters/Portraits/Ash-King.png"><img loading="lazy" src="Characters/Portraits/Ash-King.png" alt="Ash King"></a><div class="data"><small>09 / Boss</small><h3>Ash King</h3><p>Twin lasers · 26 HP · 6.35 s<br>A towering horned demon with twin eye beams. Its crown, spines, skin and fire change every hunt. Hold on target through each laser warning.</p><div class="links"><a href="Characters/Portraits/Ash-King.png">png</a><a href="Characters/Campaign/Ash-King.glb">glb</a><a href="Characters/Profiles/Ash-King.json">Profile</a></div></div></article>
 </div>
-<h2 id="extras">Other forms</h2><p>The two mid-boss skins share an articulated mesh. The alternate arcade set below uses its own generator and encounter rules.</p>
+<h2 id="extras">Other forms</h2><p>Both mid-boss models include the same 11 joints and four seconds of idle motion. The alternate arcade set below uses its own generator and encounter rules.</p>
 <div class="grid ">
-<article style="--glow:#a7fb59"><a class="art" href="Characters/Portraits/mandonlax.webp"><img loading="lazy" src="Characters/Portraits/mandonlax.webp" alt="Mandonlax"></a><div class="data"><small>Mid-boss</small><h3>Mandonlax</h3><p>Bile surge · The first form of the solo mid-boss. Release the cannon on the warning. Fire again as soon as the ring fades.</p><div class="links"><a href="Characters/Portraits/mandonlax.webp">webp</a><a href="Characters/Midboss/shell.bin">bin</a><a href="Characters/Profiles/mandonlax.json">Profile</a></div></div></article>
-<article style="--glow:#ff8b35"><a class="art" href="Characters/Portraits/ratchet-maw.webp"><img loading="lazy" src="Characters/Portraits/ratchet-maw.webp" alt="Ratchet Maw"></a><div class="data"><small>Mid-boss</small><h3>Ratchet Maw</h3><p>Arc surge · At half charge, the ghost takes on a mechanical shell. Release during the surge and trap it once stunned.</p><div class="links"><a href="Characters/Portraits/ratchet-maw.webp">webp</a><a href="Characters/Midboss/shell.bin">bin</a><a href="Characters/Profiles/ratchet-maw.json">Profile</a></div></div></article>
+<article style="--glow:#a7fb59"><a class="art" href="Characters/Portraits/mandonlax.webp"><img loading="lazy" src="Characters/Portraits/mandonlax.webp" alt="Mandonlax"></a><div class="data"><small>Mid-boss</small><h3>Mandonlax</h3><p>Bile surge · The first form of the solo mid-boss. Release the cannon on the warning. Fire again as soon as the ring fades.</p><div class="links"><a href="Characters/Portraits/mandonlax.webp">webp</a><a href="Characters/Midboss/mandonlax.glb">glb</a><a href="Characters/Profiles/mandonlax.json">Profile</a></div></div></article>
+<article style="--glow:#ff8b35"><a class="art" href="Characters/Portraits/ratchet-maw.webp"><img loading="lazy" src="Characters/Portraits/ratchet-maw.webp" alt="Ratchet Maw"></a><div class="data"><small>Mid-boss</small><h3>Ratchet Maw</h3><p>Arc surge · At half charge, the ghost takes on a mechanical shell. Release during the surge and trap it once stunned.</p><div class="links"><a href="Characters/Portraits/ratchet-maw.webp">webp</a><a href="Characters/Midboss/ratchet-maw.glb">glb</a><a href="Characters/Profiles/ratchet-maw.json">Profile</a></div></div></article>
 </div>
+<div class="links"><a href="Characters/Midboss/shell.bin">Original mesh</a><a href="Characters/Midboss/joints.json">Joint map</a></div>
 <details><summary>11 alternate arcade forms</summary>
 <div class="grid ">
 <article style="--glow:#93e3ee"><a class="art" href="Characters/Portraits/Arcade-Wailer.png"><img loading="lazy" src="Characters/Portraits/Arcade-Wailer.png" alt="Wailer"></a><div class="data"><small>Arcade</small><h3>Wailer</h3><p>Seed 3 · 13,724 triangles</p><div class="links"><a href="Characters/Portraits/Arcade-Wailer.png">png</a><a href="Characters/Arcade/Arcade-Wailer.glb">glb</a><a href="Characters/Profiles/Arcade-Wailer.json">Profile</a></div></div></article>
@@ -44,6 +45,7 @@ article{border:1px solid #293841;border-radius:9px;background:#0e191f;overflow:h
 <article style="--glow:#93e3ee"><a class="art" href="Characters/Portraits/Arcade-Iron-Regent.png"><img loading="lazy" src="Characters/Portraits/Arcade-Iron-Regent.png" alt="Iron Regent"></a><div class="data"><small>Regent</small><h3>Iron Regent</h3><p>Seed 3 · 75,773 triangles</p><div class="links"><a href="Characters/Portraits/Arcade-Iron-Regent.png">png</a><a href="Characters/Arcade/Arcade-Iron-Regent.glb">glb</a><a href="Characters/Profiles/Arcade-Iron-Regent.json">Profile</a></div></div></article>
 </div>
 </details>
+<div class="links"><a href="Characters/Models/Wailer.glb">Original Wailer</a><a href="Characters/Models/Gravewarden.glb">Original Gravewarden</a><a href="Characters/Models/Diadem.glb">Diadem</a></div>
 <details><summary>Original colors, attack poses and concept art</summary><div class="grid tight">
 <article><a class="art" href="Characters/Portraits/Wailer-Cyan.png"><img loading="lazy" src="Characters/Portraits/Wailer-Cyan.png" alt="Wailer Cyan"></a><div class="data"><h3>Wailer Cyan</h3></div></article>
 <article><a class="art" href="Characters/Portraits/Wailer-Mint.png"><img loading="lazy" src="Characters/Portraits/Wailer-Mint.png" alt="Wailer Mint"></a><div class="data"><h3>Wailer Mint</h3></div></article>
@@ -104,13 +106,19 @@ article{border:1px solid #293841;border-radius:9px;background:#0e191f;overflow:h
 <article><a class="art" href="Weapons/Attacks/Wailer-Howl.png"><img loading="lazy" src="Weapons/Attacks/Wailer-Howl.png" alt="Wailer Howl"></a><div class="data"><h3>Wailer Howl</h3></div></article>
 <article><a class="art" href="Weapons/Attacks/Wire-Oracle-Arc-flash.png"><img loading="lazy" src="Weapons/Attacks/Wire-Oracle-Arc-flash.png" alt="Wire Oracle Arc flash"></a><div class="data"><h3>Wire Oracle Arc flash</h3></div></article>
 </div></details>
+<details><summary>Alternate mechanical trap</summary><div class="grid tight">
+<article><a class="art" href="Weapons/Mechanical/Locked.png"><img loading="lazy" src="Weapons/Mechanical/Locked.png" alt="Locked"></a><div class="data"><h3>Locked</h3></div></article>
+<article><a class="art" href="Weapons/Mechanical/Pull.png"><img loading="lazy" src="Weapons/Mechanical/Pull.png" alt="Pull"></a><div class="data"><h3>Pull</h3></div></article>
+<article><a class="art" href="Weapons/Mechanical/Rejected.png"><img loading="lazy" src="Weapons/Mechanical/Rejected.png" alt="Rejected"></a><div class="data"><h3>Rejected</h3></div></article>
+<article><a class="art" href="Weapons/Mechanical/Set.png"><img loading="lazy" src="Weapons/Mechanical/Set.png" alt="Set"></a><div class="data"><h3>Set</h3></div></article>
+</div></details>
 <details><summary>Original trap</summary><div class="grid tight">
 <article><a class="art" href="Weapons/Legacy/Trap-Capture.png"><img loading="lazy" src="Weapons/Legacy/Trap-Capture.png" alt="Trap Capture"></a><div class="data"><h3>Trap Capture</h3></div></article>
 <article><a class="art" href="Weapons/Legacy/Trap-Closed.png"><img loading="lazy" src="Weapons/Legacy/Trap-Closed.png" alt="Trap Closed"></a><div class="data"><h3>Trap Closed</h3></div></article>
 <article><a class="art" href="Weapons/Legacy/Trap-Miss.png"><img loading="lazy" src="Weapons/Legacy/Trap-Miss.png" alt="Trap Miss"></a><div class="data"><h3>Trap Miss</h3></div></article>
 <article><a class="art" href="Weapons/Legacy/Trap-Open.png"><img loading="lazy" src="Weapons/Legacy/Trap-Open.png" alt="Trap Open"></a><div class="data"><h3>Trap Open</h3></div></article>
 </div></details>
-<h2 id="sound">Sound effects</h2><p>35 rendered cues at 48 kHz. Select a name to open its WAV file.</p>
+<h2 id="sound">Sound effects</h2><p>38 distinct WAV effects at 48 kHz. Select a name to open its WAV file.</p>
 <div class="sound">
 <div class="cue"><div><a href="Sound/Rendered/apparition.wav">Apparition</a><small>1.32 s</small></div><audio controls preload="none" aria-label="Apparition" src="Sound/Rendered/apparition.wav"></audio></div>
 <div class="cue"><div><a href="Sound/Rendered/arc-pulse.wav">Arc pulse</a><small>0.23 s</small></div><audio controls preload="none" aria-label="Arc pulse" src="Sound/Rendered/arc-pulse.wav"></audio></div>
@@ -128,6 +136,9 @@ article{border:1px solid #293841;border-radius:9px;background:#0e191f;overflow:h
 <div class="cue"><div><a href="Sound/Rendered/gear.wav">Gear</a><small>0.90 s</small></div><audio controls preload="none" aria-label="Gear" src="Sound/Rendered/gear.wav"></audio></div>
 <div class="cue"><div><a href="Sound/Rendered/impact.wav">Impact</a><small>0.50 s</small></div><audio controls preload="none" aria-label="Impact" src="Sound/Rendered/impact.wav"></audio></div>
 <div class="cue"><div><a href="Sound/Rendered/laser.wav">Laser</a><small>0.47 s</small></div><audio controls preload="none" aria-label="Laser" src="Sound/Rendered/laser.wav"></audio></div>
+<div class="cue"><div><a href="Sound/Rendered/mechanical-miss.wav">Mechanical miss</a><small>0.36 s</small></div><audio controls preload="none" aria-label="Mechanical miss" src="Sound/Rendered/mechanical-miss.wav"></audio></div>
+<div class="cue"><div><a href="Sound/Rendered/mechanical-throw.wav">Mechanical throw</a><small>0.55 s</small></div><audio controls preload="none" aria-label="Mechanical throw" src="Sound/Rendered/mechanical-throw.wav"></audio></div>
+<div class="cue"><div><a href="Sound/Rendered/mechanical-trap.wav">Mechanical trap</a><small>2.25 s</small></div><audio controls preload="none" aria-label="Mechanical trap" src="Sound/Rendered/mechanical-trap.wav"></audio></div>
 <div class="cue"><div><a href="Sound/Rendered/miss.wav">Miss</a><small>0.82 s</small></div><audio controls preload="none" aria-label="Miss" src="Sound/Rendered/miss.wav"></audio></div>
 <div class="cue"><div><a href="Sound/Rendered/original-miss.wav">Original miss</a><small>0.28 s</small></div><audio controls preload="none" aria-label="Original miss" src="Sound/Rendered/original-miss.wav"></audio></div>
 <div class="cue"><div><a href="Sound/Rendered/original-throw.wav">Original throw</a><small>0.85 s</small></div><audio controls preload="none" aria-label="Original throw" src="Sound/Rendered/original-throw.wav"></audio></div>
@@ -164,7 +175,7 @@ article{border:1px solid #293841;border-radius:9px;background:#0e191f;overflow:h
 <div class="cue"><div><a href="Sound/Runtime/warrior.mp3">Warrior</a><small>MP3</small></div><audio controls preload="none" aria-label="Warrior" src="Sound/Runtime/warrior.mp3"></audio></div>
 </div>
 </details>
-<footer id="files"><small>Source files</small><div class="foot"><a href="../ASSETS.md">Read me</a><a href="inventory.csv">Inventory</a><a href="Sound/cue-map.json">Cue map</a><a href="Source/Integrated/Trap.patch">Trap patch</a><a href="../SHA256SUMS">Checksums</a></div><p>Static models freeze one appearance. The source modules contain the original procedural geometry, movement and audio parameters.</p></footer>
+<footer id="files"><small>Source files</small><div class="foot"><a href="../ASSETS.md">Read me</a><a href="inventory.csv">Inventory</a><a href="Sound/cue-map.json">Cue map</a><a href="Source/Integrated/Trap.patch">Trap patch</a><a href="../SHA256SUMS">Checksums</a></div><p>The campaign and arcade models each show one seeded appearance. The source modules contain the original procedural geometry, movement and audio parameters.</p></footer>
 <script>
 // Ghost Scanner • tethered capture cartridge. Same timeline for solo, AR and co-op.
 const {sin,cos,PI,min,max}=Math, tau=2*PI

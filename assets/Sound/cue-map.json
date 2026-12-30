@@ -2131,90 +2131,105 @@
   },
   "origins": {
     "warning": [
-      "Campaign",
-      "Midboss"
+      "live",
+      "combined"
     ],
     "laser": [
-      "Campaign",
-      "Midboss"
+      "live",
+      "combined"
     ],
     "parry": [
-      "Campaign",
-      "Midboss"
+      "live",
+      "combined"
     ],
     "wound": [
-      "Campaign",
-      "Midboss"
+      "live",
+      "combined"
     ],
     "capture": [
-      "Campaign",
-      "Midboss"
+      "live",
+      "combined"
     ],
     "charge": [
-      "Campaign",
-      "Midboss",
-      "Arcade",
-      "Original"
+      "live",
+      "base",
+      "combined",
+      "midboss",
+      "arcade",
+      "trap"
     ],
     "sample": [
-      "Campaign",
-      "Midboss",
-      "Arcade",
-      "Original"
+      "live",
+      "base",
+      "combined",
+      "midboss",
+      "arcade",
+      "trap"
     ],
     "blast": [
-      "Campaign",
-      "Midboss",
-      "Arcade",
-      "Original"
+      "live",
+      "base",
+      "combined",
+      "midboss",
+      "arcade",
+      "trap"
     ],
     "boss": [
-      "Campaign",
-      "Midboss",
-      "Arcade",
-      "Original"
+      "live",
+      "base",
+      "combined",
+      "midboss",
+      "arcade",
+      "trap"
     ],
     "peek": [
-      "Campaign",
-      "Midboss",
-      "Arcade",
-      "Original"
+      "live",
+      "base",
+      "combined",
+      "midboss",
+      "arcade",
+      "trap"
     ],
     "rush": [
-      "Campaign",
-      "Midboss",
-      "Arcade",
-      "Original"
+      "live",
+      "base",
+      "combined",
+      "midboss",
+      "arcade",
+      "trap"
     ],
     "break": [
-      "Campaign",
-      "Midboss",
-      "Arcade",
-      "Original"
+      "live",
+      "base",
+      "combined",
+      "midboss",
+      "arcade",
+      "trap"
     ],
     "flee": [
-      "Campaign",
-      "Midboss",
-      "Arcade",
-      "Original"
+      "live",
+      "base",
+      "combined",
+      "midboss",
+      "arcade",
+      "trap"
     ],
     "stun": [
-      "Campaign",
-      "Midboss",
-      "Arcade",
-      "Original"
+      "live",
+      "base",
+      "combined",
+      "midboss",
+      "arcade",
+      "trap"
     ],
     "throw": [
-      "Campaign",
-      "Arcade"
+      "live"
     ],
     "miss": [
-      "Campaign",
-      "Arcade"
+      "live"
     ],
     "trap": [
-      "Campaign",
-      "Arcade"
+      "live"
     ],
     "scan-low": [
       "tick"
@@ -2235,43 +2250,202 @@
       "tick"
     ],
     "apparition": [
-      "Midboss"
+      "live",
+      "combined",
+      "midboss"
     ],
     "gear": [
-      "Midboss"
+      "live",
+      "combined",
+      "midboss"
     ],
     "backfeed": [
-      "Midboss"
+      "live",
+      "combined",
+      "midboss"
     ],
     "short": [
-      "Midboss"
+      "live",
+      "combined",
+      "midboss"
     ],
     "bile": [
-      "Midboss"
+      "live",
+      "combined",
+      "midboss"
     ],
     "spark": [
-      "Midboss"
+      "live",
+      "combined",
+      "midboss"
     ],
     "impact": [
-      "Arcade"
+      "arcade"
     ],
     "arcade-warning": [
-      "Arcade"
+      "arcade"
     ],
     "original-throw": [
-      "Original",
-      "Midboss"
+      "base",
+      "combined",
+      "midboss",
+      "arcade"
     ],
     "original-miss": [
-      "Original",
-      "Midboss"
+      "base",
+      "combined",
+      "midboss",
+      "arcade"
     ],
     "original-trap": [
-      "Original",
-      "Midboss"
+      "base",
+      "combined",
+      "midboss",
+      "arcade"
     ],
     "trap-cycle": [
       "throw + trap"
     ]
+  },
+  "byBuild": {
+    "live": {
+      "warning": "warning",
+      "laser": "laser",
+      "parry": "parry",
+      "wound": "wound",
+      "capture": "capture",
+      "apparition": "apparition",
+      "gear": "gear",
+      "backfeed": "backfeed",
+      "short": "short",
+      "bile": "bile",
+      "spark": "spark",
+      "charge": "charge",
+      "sample": "sample",
+      "blast": "blast",
+      "boss": "boss",
+      "peek": "peek",
+      "rush": "rush",
+      "break": "break",
+      "flee": "flee",
+      "stun": "stun",
+      "throw": "throw",
+      "miss": "miss",
+      "trap": "trap"
+    },
+    "base": {
+      "charge": "charge",
+      "sample": "sample",
+      "blast": "blast",
+      "boss": "boss",
+      "peek": "peek",
+      "rush": "rush",
+      "break": "break",
+      "flee": "flee",
+      "stun": "stun",
+      "throw": "original-throw",
+      "miss": "original-miss",
+      "trap": "original-trap"
+    },
+    "combined": {
+      "warning": "warning",
+      "laser": "laser",
+      "parry": "parry",
+      "wound": "wound",
+      "capture": "capture",
+      "apparition": "apparition",
+      "gear": "gear",
+      "backfeed": "backfeed",
+      "short": "short",
+      "bile": "bile",
+      "spark": "spark",
+      "charge": "charge",
+      "sample": "sample",
+      "blast": "blast",
+      "boss": "boss",
+      "peek": "peek",
+      "rush": "rush",
+      "break": "break",
+      "flee": "flee",
+      "stun": "stun",
+      "throw": "original-throw",
+      "miss": "original-miss",
+      "trap": "original-trap"
+    },
+    "midboss": {
+      "apparition": "apparition",
+      "gear": "gear",
+      "warning": "backfeed",
+      "short": "short",
+      "bile": "bile",
+      "spark": "spark",
+      "charge": "charge",
+      "sample": "sample",
+      "blast": "blast",
+      "boss": "boss",
+      "peek": "peek",
+      "rush": "rush",
+      "break": "break",
+      "flee": "flee",
+      "stun": "stun",
+      "throw": "original-throw",
+      "miss": "original-miss",
+      "trap": "original-trap"
+    },
+    "arcade": {
+      "charge": "charge",
+      "sample": "sample",
+      "blast": "blast",
+      "impact": "impact",
+      "warning": "arcade-warning",
+      "boss": "boss",
+      "peek": "peek",
+      "rush": "rush",
+      "break": "break",
+      "flee": "flee",
+      "stun": "stun",
+      "throw": "original-throw",
+      "miss": "original-miss",
+      "trap": "original-trap"
+    },
+    "trap": {
+      "charge": "charge",
+      "sample": "sample",
+      "blast": "blast",
+      "boss": "boss",
+      "peek": "peek",
+      "rush": "rush",
+      "break": "break",
+      "flee": "flee",
+      "stun": "stun",
+      "throw": "mechanical-throw",
+      "miss": "mechanical-miss",
+      "trap": "mechanical-trap"
+    }
+  },
+  "mechanical": {
+    "mechanical-throw": {
+      "event": "throw",
+      "sourceRate": 24000,
+      "exportRate": 48000,
+      "generator": "trapPCM"
+    },
+    "mechanical-miss": {
+      "event": "miss",
+      "sourceRate": 24000,
+      "exportRate": 48000,
+      "generator": "trapPCM"
+    },
+    "mechanical-trap": {
+      "event": "trap",
+      "sourceRate": 24000,
+      "exportRate": 48000,
+      "generator": "trapPCM"
+    }
+  },
+  "aliases": {
+    "midboss-throw": "original-throw",
+    "midboss-miss": "original-miss",
+    "midboss-trap": "original-trap"
   }
 }

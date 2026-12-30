@@ -5,7 +5,7 @@ import { root } from './assets.mjs'
 // Every suite has an isolated process because several replace browser globals or clocks.
 const suites = readdirSync(root).filter(f => /^(?:[a-z0-9-]+-)?tests\.mjs$/.test(f)).sort()
 const failures = []
-for (const script of ['tools/verify.mjs', 'tools/check-assets.mjs', ...suites]) {
+for (const script of ['tools/verify.mjs', 'tools/check-assets.mjs', 'tools/check-library.mjs', ...suites]) {
   console.log('\n' + script)
   const check = spawnSync(process.execPath, [script], { cwd: root, stdio: 'inherit', timeout: 60000 })
   if (check.error) console.error(check.error.message)

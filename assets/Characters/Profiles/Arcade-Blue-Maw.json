@@ -1,0 +1,29 @@
+{
+  "file": "Arcade-Blue-Maw",
+  "series": "Arcade",
+  "look": {
+    "name": "Blue Maw",
+    "kind": 2,
+    "level": 2,
+    "seed": 2051544265,
+    "hue": [
+      0.045,
+      0.33,
+      1
+    ],
+    "accent": [
+      0.11,
+      0.88,
+      1
+    ],
+    "sub": false,
+    "final": false
+  },
+  "seed": 3,
+  "n": 10280,
+  "triangles": 18736,
+  "headStart": 10280,
+  "bodyCount": 56208,
+  "mesh": "Characters/Arcade/Arcade-Blue-Maw.glb",
+  "portrait": "Characters/Portraits/Arcade-Blue-Maw.png"
+}

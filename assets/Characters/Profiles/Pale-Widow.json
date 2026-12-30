@@ -1,0 +1,34 @@
+{
+  "file": "Pale-Widow",
+  "series": "Campaign",
+  "index": 3,
+  "seed": 14509,
+  "skin": {
+    "tint": [
+      0.8170473884355057,
+      0.9364093086371819,
+      0.5653865165916435
+    ],
+    "color": "#bdd78a",
+    "pattern": 3,
+    "vein": 8.710189861711115,
+    "variant": 0
+  },
+  "profile": {
+    "id": "widow",
+    "name": "Pale Widow",
+    "height": 1.57,
+    "hold": 2.45,
+    "pace": 2.4,
+    "attack": "Web snare",
+    "delay": 4.2,
+    "damage": 11,
+    "tint": "#bdd78a",
+    "tip": "Six reaching arms shield the central eye. Aim between the claws as it scuttles sideways."
+  },
+  "n": 5624,
+  "triangles": 8632,
+  "mesh": "Characters/Campaign/Pale-Widow.glb",
+  "portrait": "Characters/Portraits/Pale-Widow.png",
+  "wave": 4
+}

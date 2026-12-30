@@ -1,0 +1,29 @@
+{
+  "file": "Arcade-Bone-Regent",
+  "series": "Arcade",
+  "look": {
+    "name": "Bone Regent",
+    "kind": 8,
+    "level": 6,
+    "seed": 1198320962,
+    "hue": [
+      0.76,
+      0.38,
+      0.19
+    ],
+    "accent": [
+      1,
+      0.32,
+      0.035
+    ],
+    "sub": false,
+    "final": true
+  },
+  "seed": 18,
+  "n": 40347,
+  "triangles": 74709,
+  "headStart": 15976,
+  "bodyCount": 87561,
+  "mesh": "Characters/Arcade/Arcade-Bone-Regent.glb",
+  "portrait": "Characters/Portraits/Arcade-Bone-Regent.png"
+}

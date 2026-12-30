@@ -1,0 +1,34 @@
+{
+  "file": "Gazer",
+  "series": "Campaign",
+  "index": 1,
+  "seed": 14509,
+  "skin": {
+    "tint": [
+      0.6356611830579008,
+      0.43391772152483465,
+      0.9140195346247478
+    ],
+    "color": "#ae66ef",
+    "pattern": 0,
+    "vein": 14.238168970216066,
+    "variant": 0
+  },
+  "profile": {
+    "id": "gazer",
+    "name": "Gazer",
+    "height": 1.45,
+    "hold": 2.25,
+    "pace": 1.65,
+    "attack": "Eye pulse",
+    "delay": 4.8,
+    "damage": 10,
+    "tint": "#ae66ef",
+    "tip": "Its wings lift the eye in short arcs. Track it through the turn to interrupt its pulse."
+  },
+  "n": 4081,
+  "triangles": 5872,
+  "mesh": "Characters/Campaign/Gazer.glb",
+  "portrait": "Characters/Portraits/Gazer.png",
+  "wave": 2
+}

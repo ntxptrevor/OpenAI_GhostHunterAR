@@ -1,0 +1,29 @@
+{
+  "file": "Arcade-Blood-Regent",
+  "series": "Arcade",
+  "look": {
+    "name": "Blood Regent",
+    "kind": 8,
+    "level": 6,
+    "seed": 2601586183,
+    "hue": [
+      0.72,
+      0.028,
+      0.14
+    ],
+    "accent": [
+      1,
+      0.12,
+      0.32
+    ],
+    "sub": false,
+    "final": true
+  },
+  "seed": 5,
+  "n": 42581,
+  "triangles": 79049,
+  "headStart": 16326,
+  "bodyCount": 90105,
+  "mesh": "Characters/Arcade/Arcade-Blood-Regent.glb",
+  "portrait": "Characters/Portraits/Arcade-Blood-Regent.png"
+}

@@ -1,0 +1,29 @@
+{
+  "file": "Arcade-Iron-Regent",
+  "series": "Arcade",
+  "look": {
+    "name": "Iron Regent",
+    "kind": 8,
+    "level": 6,
+    "seed": 3962218945,
+    "hue": [
+      0.22,
+      0.31,
+      0.63
+    ],
+    "accent": [
+      0.33,
+      0.83,
+      1
+    ],
+    "sub": false,
+    "final": true
+  },
+  "seed": 3,
+  "n": 40939,
+  "triangles": 75773,
+  "headStart": 16568,
+  "bodyCount": 90753,
+  "mesh": "Characters/Arcade/Arcade-Iron-Regent.glb",
+  "portrait": "Characters/Portraits/Arcade-Iron-Regent.png"
+}

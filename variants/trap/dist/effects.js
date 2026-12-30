@@ -1,0 +1,153 @@
+import {deploy} from './trap.js'
+import {stream} from './stream.js'
+import {emitter} from './gear.js'
+// The optical layer is drawn in CSS pixels. The shutter and the live HUD use the same frame.
+import {clamp} from './hunt.js'
+const {PI,sin,cos,abs,min,max,hypot}=Math,TAU=PI*2
+const ice='#78f5ff',hot='#ff642c',white='#f2ffff'
+const fract=x=>x-Math.floor(x)
+const seeds=Array.from({length:100},(_,i)=>fract(sin(1.238+i*7.23)*8364.446))
+function stroke(c,color,width=1){c.strokeStyle=color;c.lineWidth=width;c.stroke()}
+function line(c,x1,y1,x2,y2,color,width=1){
+ c.beginPath();c.moveTo(x1,y1);c.lineTo(x2,y2);stroke(c,color,width)
+}
+function ring(c,x,y,r,a,b,color,width){
+ c.beginPath();c.arc(x,y,r,a,b);stroke(c,color,width)
+}
+function glow(c,x,y,r,color,alpha=1){
+ if(r<.1)return
+ const g=c.createRadialGradient(x,y,0,x,y,r)
+ g.addColorStop(0,color);g.addColorStop(.26,color+'6b');g.addColorStop(1,color+'00')
+ const a=c.globalAlpha
+ c.globalAlpha*=alpha;c.fillStyle=g;c.fillRect(x-r,y-r,2*r,2*r);c.globalAlpha=a
+}
+function sparks(c,t,x,y,r,color,count=21){
+ c.save();c.translate(x,y)
+ for(let i=0;i<count;i++){
+  const phase=fract(seeds[i]+t*(2+seeds[i+42]))
+  const a=i*2.4+seeds[i+2]*.34,d=r*(.42+.58*seeds[38+i])*phase
+  c.globalAlpha=1-phase
+  const h=d*sin(a)+r*phase*phase*.25
+  line(c,d*cos(a),h,(d+7)*cos(a),h+7*sin(a),i%3?color:'#ffffca',1+seeds[i])
+ }
+ c.restore()
+}
+function chevron(c,angle,d,t,color){
+ c.save();c.rotate(angle);c.translate(d+sin(t*6)*3,0)
+ for(let i=0;i<2;i++){
+  c.beginPath();c.moveTo(-9,-9);c.lineTo(0,0);c.lineTo(-9,9)
+  stroke(c,'#071214bb',5);stroke(c,color,2.7);c.translate(-10,0)
+ }
+ c.restore()
+}
+function sight(c,g,p,w,h,opts){
+ const x=w*.5,y=h*.46,sweep=g.state==='sweep',stun=g.state==='stun'
+ const r=clamp(min(w,h)*(sweep?.113:.082),24,sweep?60:42)
+ const locked=stun&&g.lock,signal=sweep&&g.canSample,charging=g.state==='hunt'&&opts.firing&&opts.hit
+ const aligned=signal&&abs(g.offset)<(g.quick?15:10)
+ const tint=locked||aligned?ice:stun||signal||charging?hot:white
+ c.save();c.translate(x,y)
+ if(signal&&!aligned){
+  chevron(c,g.offset>0?0:PI,min(max(r+35,abs(g.offset)*3.7),w*.5-80),g.time,hot)
+ }else if(!sweep&&p&&!p.rush&&g.state!=='peek'&&!locked){
+  const dx=p.x-x,dy=p.y-y
+  if(hypot(dx,dy)>max(r+22,p.size*(stun?.125:.24)))
+   chevron(c,Math.atan2(dy,dx),r+34,g.time,hot)
+ }
+ // Dark under-strokes keep the sight visible against both white walls and the practice hall.
+ c.beginPath()
+ for(let j=0;j<4;j++){
+  const a=j*PI/2
+  c.moveTo(cos(a+.31)*r,sin(a+.31)*r);c.arc(0,0,r,a+.31,a+PI/2-.31)
+  c.moveTo(cos(a)*(r-6),sin(a)*(r-6));c.lineTo(cos(a)*(r+8),sin(a)*(r+8))
+ }
+ stroke(c,'#061015a8',3.6);stroke(c,tint,1.6)
+ ring(c,0,0,r-6,0,TAU,'#cdfff74f',1)
+ if(sweep){
+  const sweepAngle=g.time*1.6
+  for(let i=0;i<28;i++){
+   const a=i*TAU/28,len=i%7===0?7:3
+   line(c,(r+13)*cos(a),(r+13)*sin(a),(r+13+len)*cos(a),(r+13+len)*sin(a),'#d4f5ef88',1)
+  }
+  ring(c,0,0,r+13,sweepAngle,sweepAngle+.36,tint,2)
+  if(g.time-g.lastFound<.65){
+   const k=(g.time-g.lastFound)/.65
+   c.save();c.globalAlpha=1-k;ring(c,0,0,r*(1+1.1*k),0,TAU,ice,3);c.restore()
+  }
+ }
+ const amount=sweep?g.focus:stun?clamp(g.left/8):g.charge
+ if(amount>0){
+  ring(c,0,0,r+6,-PI/2,-PI/2+TAU*amount,'#061315cc',6)
+  ring(c,0,0,r+6,-PI/2,-PI/2+TAU*amount,stun&&g.left<2?hot:stun||sweep?ice:hot,3.3)
+ }
+ ring(c,0,0,2,0,TAU,'#061315cc',5);ring(c,0,0,1.5,0,TAU,tint,2.5)
+ if(charging)for(let i=0;i<4;i++){
+  const a=(i+.5)*PI/2
+  line(c,10*cos(a),10*sin(a),18*cos(a),18*sin(a),white,2)
+ }
+ c.restore()
+}
+function haunt(c,g,p,w,h,boss){
+ const {x,y,size:s}=p,t=g.time
+ if(s<4||x<-s||x>w+s||y<-s||y>h+s)return
+ const fire=boss&&!p.stun,light=fire?'#ff5520':p.stun?ice:['#75e8f9','#ab8bff','#8dffd1'][p.variant%3]||ice
+ c.save()
+ if(p.clip){c.beginPath();c.rect(p.clip,0,p.side*w,h);c.clip()}
+ c.globalCompositeOperation='lighter'
+ // Slow drifting embers with coherent trajectories, including flares on the player's hands.
+ for(let i=0;i<(fire?64:31);i++){
+  const u=fract(seeds[i]+t*(.13+.15*seeds[i+17]))
+  const xx=x+(i%2?1:-1)*s*(.065+seeds[i+9]*.20+.044*sin(8*u+i))
+  const yy=y+s*(.5-u)
+  c.globalAlpha=sin(u*PI)*.83
+  line(c,xx,yy,xx+sin(t+i)*1.4,yy+1.5+seeds[i+3]*(fire?9:3),light,.7+seeds[i+1])
+  if(i%5===0)glow(c,xx,yy,7,light,.38)
+ }
+ c.globalAlpha=1
+ if(fire){
+  const faceY=y-s*.32
+  for(const hand of p.hands||[]){
+   if(!hand||!Number.isFinite(hand.x)||!Number.isFinite(hand.y))continue
+   const radius=clamp(s*.12,16,85)
+   glow(c,hand.x,hand.y,radius*1.7,'#ff4511',.65)
+   glow(c,hand.x,hand.y,radius*.46,'#ffb350',.85)
+   sparks(c,t*.55,hand.x,hand.y,radius,hot,12)
+  }
+  c.save();c.translate(x,faceY);c.rotate(p.roll||0)
+  // Ember halo and a serrated crown flare with the tracked head.
+  const a=clamp(s*.19,24,195)
+  for(let side of [-1,1]){
+   glow(c,side*a*.77,-a*.28,a*.82,'#ff4c0b',.25)
+   for(let i=0;i<5;i++){
+    const k=.59+i*.09,v=sin(t*3+side+i*3.2)*.06
+    c.beginPath();c.moveTo(side*a*k,a*.25)
+    c.quadraticCurveTo(side*a*(k+.41),-a*.45,side*a*(k+v),-a*(1.19-i*.14+v))
+    stroke(c,'#ff471420',5);stroke(c,'#ff9d5188',1)
+   }
+  }
+  c.restore()
+ }
+ if(p.stun&&!p.sink){
+  for(let k=0;k<3;k++){
+   const yy=y+s*(-.21+k*.22+.035*sin(t*5+k))
+   c.beginPath()
+   for(let i=0;i<=38;i++){
+    const a=PI*i/38
+    c.lineTo(x+s*(.26*cos(a)+.009*sin(t*41+i*10)),yy+s*(.05*sin(a)+.009*cos(i*6.7+t*37)))
+   }
+   stroke(c,'#258bff68',6);stroke(c,'#9ceeff',1.5)
+  }
+ }
+ c.restore()
+}
+export function drawFX(c,g,p,w,h,opts={}){
+ c.save();c.lineCap='round';c.lineJoin='round'
+ if(p)haunt(c,g,p,w,h,opts.boss)
+ if(!opts.duo&&(g.state==='hunt'||g.state==='stun')){
+  const m=emitter(c,w,h,g.time,1,w*.5,h*.46,opts.firing)
+  if(opts.firing&&g.state==='hunt')stream(c,g.time,m,w*.5,h*.46,{hit:opts.hit})
+ }
+ if((g.shot||g.state==='trap')&&(!opts.duo||opts.foot))deploy(c,g,w,h,opts.foot)
+ if(!opts.duo&&g.state!=='trap'&&g.state!=='won')sight(c,g,p,w,h,opts)
+ c.restore()
+}

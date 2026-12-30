@@ -1,0 +1,18 @@
+#field.ghostRole #launcher,#field.scanning #ghostAbility{display:none!important}
+#ghostAbility{
+ position:absolute;left:max(22px,env(safe-area-inset-left));bottom:calc(env(safe-area-inset-bottom) + 20px);
+ z-index:3;width:min(24vw,94px);aspect-ratio:1;border-radius:50%;color:#f9a366;background:#391615eb;
+ box-shadow:0 0 0 3px #180908,0 0 0 5px #ff8b47;font:700 17px Cond;text-transform:uppercase;
+ pointer-events:auto;touch-action:none
+}
+#ghostAbility:disabled{opacity:.55}
+#ghostAbility:active{color:#1a0c00;background:#ffad70}
+.ghostRole #pad1 span{font:28px/1 system-ui}
+.ghostRole #pad1{touch-action:none}
+@media (orientation:landscape) and (max-height:550px){
+ #ghostAbility{width:78px;bottom:calc(env(safe-area-inset-bottom) + 10px)}
+}
+@media (max-width:670px) and (orientation:portrait){
+ #field.combat.ghostRole :is(#status,#hint,#fight){margin-left:0;max-width:calc(100vw - 2 * min(24vw,94px) - 64px)}
+ #field.ghostRole #duoHud span{font-size:14px;padding-inline:5px}
+}

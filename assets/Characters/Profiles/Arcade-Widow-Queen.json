@@ -1,0 +1,29 @@
+{
+  "file": "Arcade-Widow-Queen",
+  "series": "Arcade",
+  "look": {
+    "name": "Widow Queen",
+    "kind": 6,
+    "level": 6,
+    "seed": 1374412989,
+    "hue": [
+      0.12,
+      0.61,
+      0.59
+    ],
+    "accent": [
+      0.32,
+      1,
+      0.78
+    ],
+    "sub": true,
+    "final": false
+  },
+  "seed": 3,
+  "n": 10247,
+  "triangles": 18992,
+  "headStart": 10247,
+  "bodyCount": 56976,
+  "mesh": "Characters/Arcade/Arcade-Widow-Queen.glb",
+  "portrait": "Characters/Portraits/Arcade-Widow-Queen.png"
+}

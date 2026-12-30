@@ -10,7 +10,11 @@ Quick Hunt starts with a 20-second hallway scan. Start Hunt uses the rear camera
 | 2 | Pale Widow, Blue Maw | Cinder Queen |
 | 3 | Hollow Stag, Wire Oracle | Ash King |
 
-Center the target and hold Proton Cannon. Maintain contact through red warnings to deflect damage. When the target turns blue, center it and slide Trap up within eight seconds. On desktop use arrows, Space, T and Escape. Two players can share a screen or pair phones over local Wi-Fi. AR Overlay tracks a consenting friend as Gravewarden. Keep clear of stairs and obstacles. Camera frames stay on the device unless the player shares a recording.
+In solo Quick Hunt and Start Hunt, capturing Blue Maw triggers a mid-boss before the Cinder Queen. Mandonlax changes into Ratchet Maw at half charge. Release the cannon during each surge to preserve your three shields. Stun and trap the second form to earn one capture. Both forms share the same capture count. A failed attempt can be retried without replaying the previous waves.
+
+Use [Mandonlax practice](https://ghost-scanner.ntxpllc-8595.chatgpt.site/?boss=mandonlax) or [Ratchet Maw practice](https://ghost-scanner.ntxpllc-8595.chatgpt.site/?boss=ratchet-maw) to play either skin through both phases without camera access. The special encounter uses the shared 11-joint WebGL model in shell.js and two front-projected WebP textures. Devices without WebGL use transparent artwork. Co-op retains the nine original slots and network IDs.
+
+For ordinary campaign fights, center the target and hold Proton Cannon. Maintain contact through red warnings to deflect damage. When the target turns blue, center it and slide Trap up within eight seconds. On desktop use arrows, Space, T and Escape. Two players can share a screen or pair phones over local Wi-Fi. AR Overlay tracks a consenting friend as Gravewarden. Keep clear of stairs and obstacles. Camera frames stay on the device unless the player shares a recording.
 
 ## Mapping a level
 

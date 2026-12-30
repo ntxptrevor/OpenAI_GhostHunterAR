@@ -1,3 +1,5 @@
+import {Shell} from './shell.js'
+import {skins} from './midboss.js'
 import {Bestiary,paint,proof} from './creatures.js'
 // Packed Meshy vertices: position, smooth normal, baked sky visibility. Y up. Eye mask in model space.
 const vert=`
@@ -185,6 +187,21 @@ export class Specter {
   if(proof(this,seed))this.prepared=seed
   return this.prepared===seed
  }
+ async loadShell(){
+  if(this.shell)return true
+  if(!this.loadingShell)this.loadingShell=(async()=>{
+   const images=await Promise.all(skins.map(async s=>{
+    const img=new Image()
+    img.src=s.id+'.webp';await img.decode()
+    if(!img.naturalWidth)throw Error('Missing encounter skin')
+    return img
+   }))
+   this.skinImages=images
+   this.shell=new Shell(this.gl,images);this.rebind=true
+   return true
+  })().catch(error=>{console.warn(error);this.loadingShell=null;return false})
+  return this.loadingShell
+ }
  async load(){
   const read=async name=>{
    const r=await fetch(name)
@@ -209,7 +226,7 @@ export class Specter {
   if(gl){
    this.setup()
    this.canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();this.lost=true})
-   this.canvas.addEventListener('webglcontextrestored',()=>{this.setup();this.lost=false})
+   this.canvas.addEventListener('webglcontextrestored',()=>{this.setup();if(this.skinImages){this.shell=new Shell(this.gl,this.skinImages);this.rebind=true}this.lost=false})
   }else this.software=this.canvas.getContext('2d')
  }
  setup(){
@@ -228,7 +245,7 @@ export class Specter {
   gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,this.ibo=gl.createBuffer());gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,this.index,gl.STATIC_DRAW)
   this.u={}
   for(const name of 'res center size t spin stun sink hue clip side density hit boss roll armor nod head headScale shoulder hip pattern vein attack'.split(' '))this.u[name]=gl.getUniformLocation(p,name)
-  const tex=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tex)
+  const tex=this.plateTexture=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tex)
   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE)
   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE)
   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR)
@@ -240,10 +257,21 @@ export class Specter {
  render(p,w,h,dpr,hit,tile=0){
   let gl=this.gl,u=this.u
   if(this.lost)return
-  if(!gl){if(this.software)this.cpu(p,w,h,dpr);return}
+  if(!gl){
+   if(p?.mid&&this.shell)this.shell.fallback(this.software,p,w,h,dpr)
+   else if(this.software)this.cpu(p,w,h,dpr)
+   return
+  }
+
   gl.viewport(0,0,tile||this.canvas.width,tile||this.canvas.height)
   gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT)
   if(!p||p.size<2)return
+  if(p.mid&&this.shell){this.shell.render(p,w,h,hit);this.rebind=true;return}
+  if(this.rebind){
+   gl.useProgram(this.program);gl.bindTexture(gl.TEXTURE_2D,this.plateTexture)
+   for(const [i] of this.attrs)gl.enableVertexAttribArray(i)
+   this.rebind=false
+  }
   const mesh=p.species>0&&p.species!==2?this.book.get(p.species,p.design):null
   if(mesh)this.book.bind(gl,mesh)
   else{gl.bindBuffer(gl.ARRAY_BUFFER,this.vbo);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,this.ibo)}

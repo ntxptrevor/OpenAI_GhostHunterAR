@@ -1,0 +1,34 @@
+{
+  "file": "Wire-Oracle",
+  "series": "Campaign",
+  "index": 7,
+  "seed": 14509,
+  "skin": {
+    "tint": [
+      0.9185892912112177,
+      0.30742879142363866,
+      0.573676037397966
+    ],
+    "color": "#f3559b",
+    "pattern": 1,
+    "vein": 11.654231644701213,
+    "variant": 2
+  },
+  "profile": {
+    "id": "oracle",
+    "name": "Wire Oracle",
+    "height": 2.04,
+    "hold": 3.2,
+    "pace": 2.25,
+    "attack": "Arc flash",
+    "delay": 2.6,
+    "damage": 18,
+    "tint": "#f3559b",
+    "tip": "Focusing lenses and live cables surround the core. Pin the central lens to ground its charge."
+  },
+  "n": 10073,
+  "triangles": 16272,
+  "mesh": "Characters/Campaign/Wire-Oracle.glb",
+  "portrait": "Characters/Portraits/Wire-Oracle.png",
+  "wave": 8
+}

@@ -1,0 +1,29 @@
+{
+  "file": "Arcade-Cinder-Regent",
+  "series": "Arcade",
+  "look": {
+    "name": "Cinder Regent",
+    "kind": 8,
+    "level": 6,
+    "seed": 3270166204,
+    "hue": [
+      0.88,
+      0.08,
+      0.025
+    ],
+    "accent": [
+      1,
+      0.38,
+      0.035
+    ],
+    "sub": false,
+    "final": true
+  },
+  "seed": 19,
+  "n": 41543,
+  "triangles": 77125,
+  "headStart": 16326,
+  "bodyCount": 90105,
+  "mesh": "Characters/Arcade/Arcade-Cinder-Regent.glb",
+  "portrait": "Characters/Portraits/Arcade-Cinder-Regent.png"
+}

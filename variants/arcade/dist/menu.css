@@ -1,0 +1,51 @@
+/* Wizard shares a single live wraith, with one set of visible choices at a time. */
+#playerChoice .action svg:last-child,#scenarioChoice .action svg:last-child{margin-left:auto;width:20px}
+#playerChoice .action{justify-content:flex-start}
+#scenarioChoice{width:clamp(352px,30vw,456px);max-width:87vw}
+#scenarioChoice h1{font-size:clamp(55px,min(9vw,12.6dvh),143px);margin:1.5vh 0 3.5vh}
+#scenarioChoice h1 span{color:var(--orange)}
+#scenarioChoice h1:focus{outline:none}
+#scenarioChoice .actions{width:100%;gap:10px}
+#scenarioChoice .action{min-height:clamp(64px,8.2dvh,88px);padding-inline:20px;justify-content:flex-start;font-size:clamp(21px,1.7vw,28px);line-height:1}
+#scenarioChoice .action span{display:block;text-align:left}
+#scenarioChoice .action small{display:block;font:14px/1.18 Body,sans-serif;text-transform:none;letter-spacing:-.015em;margin-top:4px;opacity:1}
+#scenarioChoice .action:not(.hot) small{color:#c3dad7}
+#scenarioChoice .action:not(.hot) svg:first-child{color:var(--orange)}
+#scenarioChoice .action:not(.hot){background:#031014df}
+.stageBack{display:flex;align-items:center;justify-content:space-between;font:13px Mono,monospace;text-transform:uppercase;letter-spacing:.09em;color:#d6e5df}
+.stageBack button{background:#041214bb;min-height:44px;padding:0 16px 0 12px;font:700 17px Cond;letter-spacing:.06em;text-transform:uppercase}
+.stageBack button svg{transform:rotate(180deg);width:18px}
+#stageNum{background:#020e10a8;padding:6px 9px;border-radius:4px}
+@media (prefers-reduced-motion:no-preference){
+ .intro:not([hidden]){animation:enter .26s ease-out}
+ @keyframes enter{from{opacity:.1;translate:0 8px}to{opacity:1;translate:0 0}}
+}
+@media(max-aspect-ratio:1/1){
+ #home .intro{bottom:calc(var(--base) + 2.6vh)}
+ #playerChoice .actions{gap:12px}
+ #playerChoice .action{font-size:24px;min-height:clamp(54px,8.2dvh,84px)}
+ #scenarioChoice{max-width:none;width:calc(100% - var(--side)*2)}
+ #scenarioChoice h1{font-size:min(16vw,7.8dvh);margin:1vh 0 2.6vh;white-space:nowrap;letter-spacing:-.004em}
+ #scenarioChoice h1 span{display:inline}
+ #scenarioChoice .action{min-height:clamp(56px,8.6dvh,76px);padding-inline:14px}
+ #scenarioChoice .action small{font-size:clamp(12px,3.45vw,15px)}
+ #scenarioChoice .actions{gap:8px}
+ #home.choosing .vignette{background:linear-gradient(#01090999,transparent 20%,#02090a33 34%,#02090ad9 57%,#02090a 77%)}
+}
+@media(max-height:650px) and (orientation:portrait){
+ #home .intro{bottom:var(--base)}
+ #scenarioChoice h1{font-size:min(13vw,7.5dvh);margin:4px 0 12px}
+ #scenarioChoice .action{font-size:19px;gap:10px;padding-inline:12px}
+ #home.choosing .cover{height:69%}
+}
+@media(max-height:580px) and (orientation:landscape){
+ #scenarioChoice{width:min(46vw,352px);top:50%}
+ #scenarioChoice h1{font-size:min(6.4vw,10.5dvh);margin:7px 0 14px;white-space:nowrap}
+ #scenarioChoice h1 span{display:inline}
+ #scenarioChoice .action{min-height:clamp(49px,14dvh,64px);font-size:19px;padding-inline:12px;gap:8px}
+ #scenarioChoice .action small{font-size:12px;margin-top:3px}
+ #scenarioChoice .actions{gap:7px}
+ #scenarioChoice .stageBack{font-size:12px}
+}
+@media(max-width:352px){#scenarioChoice .action svg:last-child{display:none}}
+

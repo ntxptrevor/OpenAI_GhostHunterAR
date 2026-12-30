@@ -1,4 +1,5 @@
 import {deploy} from './trap.js'
+import {midFX} from './midfx.js'
 import {stream} from './stream.js'
 import {emitter} from './gear.js'
 // The optical layer is drawn in CSS pixels. The shutter and the live HUD use the same frame.
@@ -97,7 +98,7 @@ function sight(c,g,p,w,h,opts){
 function haunt(c,g,p,w,h,boss){
  const {x,y,size:s}=p,t=g.time
  if(s<4||x<-s||x>w+s||y<-s||y>h+s)return
- const fire=boss&&!p.stun,light=p.skin&&!p.stun?p.skin.color:fire?'#ff5520':p.stun?ice:['#75e8f9','#ab8bff','#8dffd1'][p.variant%3]||ice
+ const fire=boss&&!p.stun,light=p.skin?.color&&!p.stun?p.skin.color:fire?'#ff5520':p.stun?ice:['#75e8f9','#ab8bff','#8dffd1'][p.variant%3]||ice
  c.save()
  if(p.clip){c.beginPath();c.rect(p.clip,0,p.side*w,h);c.clip()}
  c.globalCompositeOperation='lighter'
@@ -149,6 +150,7 @@ function haunt(c,g,p,w,h,boss){
 }
 export function drawFX(c,g,p,w,h,opts={}){
  c.save();c.lineCap='round';c.lineJoin='round'
+ if(p?.mid)midFX(c,p,w,h,opts.reduced)
  if(p)haunt(c,g,p,w,h,opts.boss)
  if(g.run&&g.state==='hunt')threat(c,g.run,p,w,h,g.time)
  if(!opts.duo&&(g.state==='hunt'||g.state==='stun')){

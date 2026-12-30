@@ -135,6 +135,12 @@ export class Sound {
    case 'parry':s('noise',900,6000,.28,.51);s('sine',560,1480,.28,.25);break
    case 'wound':s('noise',2300,65,.42,.84);s('triangle',140,32,.52,.7);break
    case 'capture':s('triangle',237,907,.51,.35);break
+   case 'apparition':this.roar('low',.69,1.3);s('noise',110,700,.68,.37);break
+   case 'gear':s('noise',4100,430,.32,.47);s('sawtooth',81,266,.57,.15);s('noise',1540,90,.45,.62,.43);break
+   case 'backfeed':s('square',256,607,.24,.085);s('square',256,607,.24,.085,.36);break
+   case 'short':s('noise',1400,46,.49,.66);s('triangle',355,55,.45,.52);break
+   case 'bile':s('noise',90,530,.39,.47);s('sine',171,60,.36,.28,.08);break
+   case 'spark':s('sawtooth',171,55,.35,.23);s('noise',4100,820,.53,.38);break
    case 'charge':return this.charge()
    case 'sample':s('sine',640,1250,.24,.28);s('noise',1400,300,.14,.32);break
    case 'blast':s('sine',175,19,1.74,.9);s('noise',3400,70,1.9,1.12);s('triangle',86,28,1.1,.5,.1);break

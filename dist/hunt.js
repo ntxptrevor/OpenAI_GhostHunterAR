@@ -1,3 +1,4 @@
+import {startMid,midUpdate,midEscape,midTip} from './midboss.js'
 import {decorate,runMessage} from './roster.js'
 import {hideout,hauntTick,enterPeek,projectGhost} from './haunt.js'
 // Simulation uses active play time only. Positions are angles relative to the first camera bearing.
@@ -65,6 +66,7 @@ export class Hunt {
   if(this.state==='peek'&&(a>2.4||(a>1.2&&Math.abs(wrap(this.heading-this.origin))>9))){
    this.startFight(ctx.scare)
   }else if(this.state==='hunt'){
+   if(this.mid){midUpdate(this,dt,ctx);return}
    const hit=ctx.hit&&ctx.firing
    const run=this.run
    if(run){
@@ -80,9 +82,16 @@ export class Hunt {
    hauntTick(this,dt,ctx)
   }else if(this.state==='stun'){
    this.left=8-a
+   if(this.left<=0&&this.mid){midEscape(this);return}
    if(this.left<=0){this.charge=.28;this.startFight(false);this.emit('break')}
   }else if(this.state==='trap'&&a>=2.25){
+   if(this.mid?.campaign){
+    this.run=this.mid.campaign;this.mid=null;this.run.caught++
+    this.emit('capture');this.nextWave(ctx);return
+   }
+   const interlude=this.run?.foe.id==='maw'&&this.run.practice===null&&ctx.shellReady
    if(!this.run||!this.run.advance(ctx.kingReady)){this.change('won');return}
+   if(interlude){this.emit('capture');startMid(this);return}
    this.emit('capture')
    this.nextWave(ctx)
   }
@@ -145,6 +154,7 @@ export function instructions(g,live,sensors){
  if(g.state==='peek'&&g.hide&&g.hide.visible===0)return [g.behind?'Behind you':'Hidden nearby',(sensors?'Turn ':'Swipe ')+(g.hide.rel>0?'right':'left')+' toward the red blip.']
  if(g.run&&g.state==='peek')return [g.run.foe.name,g.run.foe.boss?'Boss approaching. Ready the cannon.':'Get ready to fire.']
  if(g.state==='peek')return ['Movement detected','Stay still and check the edges.']
+ if(g.mid&&g.state==='hunt'&&['warn','pulse'].includes(g.mid.stage))return midTip(g.mid)
  if(g.miss==='Swipe up'&&g.missUntil>g.time)return ['Swipe up','Slide the switch to the top.']
  if(g.missUntil>g.time&&g.state!=='trap')return [g.miss,g.miss==='Off target'?'Center it and try again.':'Hold the cannon to stun it.']
  if(g.shot)return ['Trap away','']
@@ -160,6 +170,7 @@ export function instructions(g,live,sensors){
   const other={left:'right',right:'left',up:'down',down:'up'}
   return [title,'Drag '+(g.state==='peek'?dir:other[dir])+' to find it.']
  }
+ if(g.mid&&g.state==='hunt')return midTip(g.mid)
  if(g.state==='hunt'&&g.run)return runMessage(g.run)
  if(g.state==='hunt')return ['Stun the Wailer','Aim and hold Proton Cannon.']
  if(g.state==='stun')return ['Stunned · '+Math.ceil(g.left)+'s',g.lock?'Swipe up on Trap!':'Center the ghost first.']

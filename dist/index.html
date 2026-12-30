@@ -16,8 +16,8 @@
 <link rel="preload" as="font" href="inter.woff" type="font/woff" crossorigin>
 <link rel="preload" as="font" href="dm-mono.woff" type="font/woff" crossorigin>
 <link rel="stylesheet" href="style.css?v=d93910303a29">
-<link rel="stylesheet" href="scan.css?v=8c6b51136339">
-<link rel="stylesheet" href="bestiary.css?v=e44c2c07c0ff">
+<link rel="stylesheet" href="scan.css?v=10db36de8b5f">
+<link rel="stylesheet" href="bestiary.css?v=a2b3650d6ee4">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -71,6 +71,7 @@
    <div id="encounter" hidden><div class="round"><span id="roundNumber"></span><strong id="enemy"></strong></div>
     <div class="hearts"><span id="health"></span><i id="healthBar"></i></div>
    </div>
+   <div id="midReadout" hidden><div><span id="midName"></span><span id="midPhase"></span></div><div id="midPack" aria-label="Pack shields"><i></i><i></i><i></i></div></div>
    <div class="meters">
     <div class="meter emf"><div><svg><use href="#wave"/></svg>EMF <strong id="emf">0.0</strong> mG</div><i id="emfbar"></i></div>
     <div class="meter cold"><div><svg><use href="#temp"/></svg>Temp <strong id="degrees">72</strong> °F</div><i id="tempbar"></i></div>
@@ -116,16 +117,18 @@
     "./creatures.js": "./creatures.js?v=25da0217f112",
     "./duo.js": "./duo.js?v=466b3346d8f9",
     "./duofx.js": "./duofx.js?v=4cc17dbc8074",
-    "./effects.js": "./effects.js?v=e10c9ebd681a",
+    "./effects.js": "./effects.js?v=13ef17ad50c5",
     "./float.js": "./float.js?v=9f056baf9d5a",
-    "./game.js": "./game.js?v=3123cf815322",
+    "./game.js": "./game.js?v=d9f816e3b26b",
     "./gear.js": "./gear.js?v=e2c0ec89c51a",
     "./haunt.js": "./haunt.js?v=c196d8dd3612",
-    "./hud.js": "./hud.js?v=c6d54042a72a",
-    "./hunt.js": "./hunt.js?v=f76d7fb581b6",
+    "./hud.js": "./hud.js?v=0de5341e9542",
+    "./hunt.js": "./hunt.js?v=90ba85edbdb2",
     "./level.js": "./level.js?v=a80b29d23402",
     "./link.js": "./link.js?v=9bafd8379cd0",
     "./mantle.js": "./mantle.js?v=1d741d24a7fd",
+    "./midboss.js": "./midboss.js?v=ae7266a5e53c",
+    "./midfx.js": "./midfx.js?v=f2066fd93ee7",
     "./optical.js": "./optical.js?v=14df501c5a11",
     "./pair.js": "./pair.js?v=66b5cb8e94ce",
     "./radar.js": "./radar.js?v=28d036d4bfaf",
@@ -134,9 +137,10 @@
     "./scan.js": "./scan.js?v=40aeba3d9c33",
     "./sculpt.js": "./sculpt.js?v=f079712bced2",
     "./sensors.js": "./sensors.js?v=68168fcb8fad",
+    "./shell.js": "./shell.js?v=10e646d51d67",
     "./solo-level.js": "./solo-level.js?v=7b657777bc0c",
-    "./sound.js": "./sound.js?v=2185320062c3",
-    "./specter.js": "./specter.js?v=bead541a5b31",
+    "./sound.js": "./sound.js?v=728f3c3bee6c",
+    "./specter.js": "./specter.js?v=9346a2d45ceb",
     "./splash.js": "./splash.js?v=bd804f412e3b",
     "./stream.js": "./stream.js?v=9e24fdfc7eb5",
     "./survey.js": "./survey.js?v=b53f53664073",
@@ -145,5 +149,5 @@
     "./xr.js": "./xr.js?v=7ea1644885a4"
   }
 }</script>
-<script type="module" src="game.js?v=3123cf815322"></script>
+<script type="module" src="game.js?v=d9f816e3b26b"></script>
 </body></html>

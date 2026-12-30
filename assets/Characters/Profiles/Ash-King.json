@@ -1,0 +1,35 @@
+{
+  "file": "Ash-King",
+  "series": "Campaign",
+  "index": 8,
+  "seed": 14509,
+  "skin": {
+    "tint": [
+      0.17379793024545206,
+      0.7943548075131633,
+      0.7793842164370066
+    ],
+    "color": "#2acfba",
+    "pattern": 2,
+    "vein": 18.52055580401793,
+    "variant": 2
+  },
+  "profile": {
+    "id": "king",
+    "name": "Ash King",
+    "height": 4.45,
+    "hold": 6.35,
+    "pace": 1.32,
+    "attack": "Twin lasers",
+    "delay": 2.3,
+    "damage": 26,
+    "tint": "#ff3e24",
+    "boss": true,
+    "tip": "A towering horned demon with twin eye beams. Its crown, spines, skin and fire change every hunt. Hold on target through each laser warning."
+  },
+  "n": 6287,
+  "triangles": 8860,
+  "mesh": "Characters/Campaign/Ash-King.glb",
+  "portrait": "Characters/Portraits/Ash-King.png",
+  "wave": 9
+}

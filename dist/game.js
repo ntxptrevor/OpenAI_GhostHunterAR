@@ -1,5 +1,6 @@
 import {LevelScan} from './solo-level.js'
 import {previewFrame,previewTrap} from './trap.js'
+import {skins,startMid,midPose} from './midboss.js'
 import {Run,FINAL,roster,decorate,seed32} from './roster.js'
 import {testStream} from './stream.js'
 import './splash.js'
@@ -144,20 +145,21 @@ function loadArt(){
 }
 const records=read('bestiary',{})
 function record(index){
- const key=roster[index].id
+ const key=index==='mid'?'mandonlax':roster[index].id
  records[key]=(Number(records[key])||0)+1;save('bestiary',records)
  total++;$('total').textContent=pad(total);save('captures',total)
 }
+const exhibits=[...roster,...skins]
 function bestiary(index=0,done=hide,seed=seed32()){
- const id=++token,run=new Run(seed,index),f=run.foe
- const move=offset=>bestiary((index+offset+roster.length)%roster.length,done,seed)
- panel((f.boss?'Boss':'Spirit')+' · '+pad(index+1)+' / 09',f.name,
-  '<div class="specimen" style="--glow:'+run.skin.color+'37">'+
+ const id=++token,form=index-roster.length,special=form>=0,run=special?null:new Run(seed,index),f=exhibits[index]
+ const move=offset=>bestiary((index+offset+exhibits.length)%exhibits.length,done,seed)
+ panel((special?'Mid-boss':f.boss?'Boss':'Spirit')+' · '+pad(index+1)+' / '+pad(exhibits.length),f.name,
+  '<div class="specimen" style="--glow:'+(special?f.tint:run.skin.color)+'37">'+
   '<canvas id="exhibit" aria-label="Rotating 3D view of '+f.name+'"></canvas><span id="specNote">Loading…</span>'+
   '<button id="prevFoe" aria-label="Previous creature">‹</button><button id="nextFoe" aria-label="Next creature">›</button></div>'+
-  '<div id="slots">'+roster.map((item,i)=>'<button aria-label="'+item.name+'" aria-pressed="'+(index===i)+'" class="'+(item.boss?'chief':'')+'">'+(i+1)+'</button>').join('')+'</div>'+
+  '<div id="slots">'+exhibits.map((item,i)=>'<button aria-label="'+item.name+'" aria-pressed="'+(index===i)+'" class="'+(i>=roster.length?'special':item.boss?'chief':'')+'">'+(i>=roster.length?item.name:i+1)+'</button>').join('')+'</div>'+
   '<p id="guideHint">'+f.tip+'</p>',
-  [['Practice fight',()=>begin('quick',null,index)],['Back',done]],done,'bestiary')
+  [['Practice fight',()=>special?challenge(form,()=>bestiary(index,done,seed)):begin('quick',null,index)],['Back',done]],done,'bestiary')
  $('prevFoe').onclick=()=>move(-1);$('nextFoe').onclick=()=>move(1)
  Array.from($('slots').children).forEach((el,i)=>{el.onclick=()=>bestiary(i,done,seed)})
  const exhibit=$('exhibit'),ctx=exhibit.getContext('2d')
@@ -167,10 +169,10 @@ function bestiary(index=0,done=hide,seed=seed32()){
   if(!exhibit.hasPointerCapture(e.pointerId))return
   yaw+=(e.clientX-last)*.015;last=e.clientX
  }
- loadArt().then(ok=>{
+ loadArt().then(ok=>ok&&special?model.loadShell():ok).then(ok=>{
   if(id!==token||!exhibit.isConnected||dialogKind!=='bestiary')return
   if(!ok){$('specNote').textContent='Model not available';return}
-  $('specNote').textContent=pad(records[f.id]||0)+' CAPTURED'
+  $('specNote').textContent=pad(records[special?'mandonlax':f.id]||0)+' CAPTURED'
   let previous=-Infinity
   function show(now){
    if(id!==token||dialogKind!=='bestiary'||!exhibit.isConnected)return
@@ -185,7 +187,9 @@ function bestiary(index=0,done=hide,seed=seed32()){
     exhibit.width=spirit.width;exhibit.height=spirit.height
    }
    const t=motionPref.matches?0:now*.001
-   const pose=decorate({x:W*.5,y:H*.5,size:Math.min(H*.9,W*.86),time:t,spin:yaw+.32*Math.sin(t*.69),
+   const pose=special?{x:W*.5,y:H*.5,size:Math.min(H*.93,W*.95),time:t,spin:0,skin:form,mid:true,
+    move:motionPref.matches?0:1,motionTime:t,examine:Math.sin(yaw)*.26,fade:1,mix:1,sink:0,stun:false,warn:0,pulse:0,hitFlash:0}
+    :decorate({x:W*.5,y:H*.5,size:Math.min(H*.9,W*.86),time:t,spin:yaw+.32*Math.sin(t*.69),
     clip:0,side:1,sink:0,stun:false,variant:run.skin.variant},run,'peek',false)
    model.render(pose,W,H,d,false)
    ctx.clearRect(0,0,exhibit.width,exhibit.height);ctx.drawImage(spirit,0,0)
@@ -201,13 +205,21 @@ function trapGuide(){
   [['Test trap',e=>previewTrap($('trapView'),audio,e.currentTarget)],['Back',guide]],guide)
  previewFrame($('trapView').getContext('2d'),null)
 }
+function challenge(i,done=guide){
+ const form=skins[i]
+ panel('Mid-boss · Practice',form.name,
+  '<img class="briefArt" src="'+form.id+'.webp" alt=""><p>Hold the cannon until the warning. Release it during each surge to protect your shields. Fill the bar through both phases, then swipe up on Trap.</p><p class="fine">Practice keeps one form for both phases. Camera off. No captures added.</p>',
+  [['Start fight',()=>begin('quick',null,null,i)],['Back',done]],done)
+}
 function guide(){
  panel('Ghost Scanner','Field guide',`
- <button class="loadout" id="viewBook"><svg class="best-icon"><use href="#ghost"/></svg><span>Bestiary<small>Inspect and fight all nine creatures</small></span></button>
+ <div class="forms">${skins.map((s,i)=>'<button id="practice'+i+'"><img src="'+s.id+'.webp" alt="">'+s.name+'<small>Practice fight</small></button>').join('')}</div>
+ <p><b>Mid-boss.</b> Trap Blue Maw in a solo hunt to draw out Mandonlax. At half charge he becomes Ratchet Maw. Release the cannon during surges or lose a pack shield.</p>
+ <button class="loadout" id="viewBook"><svg class="best-icon"><use href="#ghost"/></svg><span>Bestiary<small>Inspect all 11 forms and practice fights</small></span></button>
  <button class="loadout" id="viewRig"><img width="46" height="58" src="pack.webp" alt=""><span>Proton pack<small>Inspect gear & test beam</small></span><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
  <button class="loadout" id="viewTrap"><svg width="46" height="42" viewBox="0 0 24 24" style="margin:0" aria-hidden="true"><use href="#case"/></svg><span>Capture trap<small>Test the doors and containment field</small></span><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
  <label class="setting">Animate menu ghost<input type="checkbox" id="floatGhost"></label>
- <p>Each round has two spirits and a boss. Hold the beam on target during a red warning to block damage. Cyan means you’re protected. Trapping a boss restores up to 18 HP.</p>
+ <p>Each round has two spirits and a boss. Outside the mid-boss encounter, hold the beam on target during a red warning to block damage. Cyan means you’re protected. Trapping a boss restores up to 18 HP.</p>
  <p><b>Start hunt</b> uses the rear camera. Choose Quick room scan to map a level and place a spirit, or Full sweep to investigate two traces. Walk slowly in a clear area. Log 36 movement counts and follow the orange marker twice. Hold still to record an EMF spike and a cold spot.</p>
  <p><b>Tap the minimap</b> to expand. Blue marks you and the direction you face. Orange marks a signal or ghost. Look at a doorway from different positions. With motion enabled, matched camera features and estimated strides sketch the layout. Blank areas are unknown. Never navigate by this map.</p>
  <p><b>Watch the edges.</b> After 5–10 active minutes and both traces, stop walking. Turn your phone or drag to aim. Quick Hunt skips walking and uses a 20-second hallway scan.</p>
@@ -215,6 +227,7 @@ function guide(){
  <p><b>AR Overlay</b> puts the boss on one willing friend. <b>Two players</b> opens a room scan. Pan 32° or more and step slowly in a clear space. Stand side by side, center the same chest-height feature on both phones and tap Lock landmark. On a shared screen, tap Place ghost. Pause to scan again if it drifts. Don’t cross the beams!</p>
  <p>Tap the white shutter for a photo. Hold to record up to 45 seconds with game audio. Ask before recording anyone.</p>
  <p class="fine">Readings are simulated. Keep clear of stairs and traffic. Keyboard controls use arrows, Space, T and Escape.</p>`+option,[['Try quick hunt',()=>begin('quick')],['Back',hide]],hide)
+ skins.forEach((_,i)=>$('practice'+i).onclick=()=>challenge(i))
  const toggle=$('floatGhost')
  toggle.checked=!motionPref.matches&&read('float',true)
  toggle.disabled=motionPref.matches
@@ -258,10 +271,14 @@ function back(){
 function pauseMenu(){
  if(!g)return
  freeze()
- panel('Scanner paused','Hunt paused',paragraph('The clock and the ghost will wait for you.')+option,[['Resume hunt',back],['Proton pack',()=>equipment(pauseMenu)],...(mode==='level'&&g.state!=='trap'?[['Rescan room',()=>{scanLevel();back()}],['Play in hallway',()=>begin('quick')]]:duo?[['Rescan room',()=>{duo.rescan();if(!xr)survey=new Survey();clearScene();back()}]]:[['Restart hunt',()=>begin(mode,null,g.run?.practice??null)]]),['End hunt',home]],back,'pause')
+ panel('Scanner paused','Hunt paused',paragraph('The clock and the ghost will wait for you.')+option,[['Resume hunt',back],['Proton pack',()=>equipment(pauseMenu)],...(mode==='level'&&g.state!=='trap'?[['Rescan room',()=>{scanLevel();back()}],['Play in hallway',()=>begin('quick')]]:duo?[['Rescan room',()=>{duo.rescan();if(!xr)survey=new Survey();clearScene();back()}]]:[[g.mid?'Restart fight':'Restart hunt',()=>g.mid?restartMid():begin(mode,null,g.run?.practice??null)]]),['End hunt',home]],back,'pause')
  settings()
 }
 function scanLevel(){
+ if(g.mid){
+  g.run=g.mid.campaign;g.mid=null;g.rescanMid=true;g.events.length=0
+  $("midReadout").hidden=true;$("field").classList.remove("mid")
+ }
  levelScan?.close()
  levelScan=new LevelScan()
  g.state='scan';g.interrupted=false;g.viewer=null;g.anchor=null;g.level=null;g.steps=0
@@ -277,7 +294,7 @@ function scanLevel(){
 function cleanup(){
  levelScan?.close();levelScan=null
  token++;freeze();leaveXR();duo?.close();duo=null;survey=null;audio.clear();sensors.stop();tracking?.close();tracking=null
- g=null;p=null;mode='';$('encounter').hidden=true;$('field').classList.remove('inRun','duo','split','combat','scanning')
+ g=null;p=null;mode='';$('midReadout').hidden=true;$('encounter').hidden=true;$('field').classList.remove('mid','inRun','duo','split','combat','scanning')
  armor.render(null,w,h,dpr)
  $('sweep').hidden=false;$('fight').hidden=true;$('heading').hidden=false
  $('trap').disabled=false;$('beam').disabled=false;$('hall').style.transform=''
@@ -308,7 +325,7 @@ function buildKing(id,seed){
  }catch(err){console.error('Crown assembly failed',err)}
  // The active frame loop retries after a failed render.
 }
-async function begin(kind,party=null,practice=null){
+async function begin(kind,party=null,practice=null,drill=null){
  cleanup();audio.init();duo=party;mode=party?(kind==='ar'&&immersive?'xr':'live'):kind
  const id=token,live=mode!=='quick'
  if(mode==='xr'){
@@ -317,7 +334,7 @@ async function begin(kind,party=null,practice=null){
  }
  survey=xr||new Survey()
  g=new Hunt(!live);g.boss=mode==='boss'
- if(!g.boss&&!duo){g.run=new Run(seed32(),practice);g.variant=g.run.skin.variant}
+ if(!g.boss&&!duo&&drill===null){g.run=new Run(seed32(),practice);g.variant=g.run.skin.variant}
  if(duo)duo.campaign()
  if(g.boss){g.state='hunt';g.variant=0;g.rush=false;g.moveStart=0;tracking=new Tracker()}
  if(live){
@@ -337,18 +354,26 @@ async function begin(kind,party=null,practice=null){
   home()
   panel('Game assets',art?'Tracking unavailable':'Model unavailable',paragraph(art?'Open directly in Safari and retry with an internet connection for the tracking module.':'The game could not open its 3D assets. Check the connection and reload.'),[['Try again',()=>location.reload()],...(art?[['Play quick hunt',()=>begin('quick')]]:[])],home);return
  }
- if(g.run&&practice!==null){
+ if(drill!==null){
+  const ready=await model.loadShell()
+  if(id!==token)return
+  if(!ready){
+   home();panel('Mid-boss','Skin unavailable',paragraph('Check your connection and try this fight again.'),[['Retry',()=>begin('quick',null,null,drill)],['Back',home]],home);return
+  }
+  startMid(g,drill)
+ }else if(g.run&&practice!==null){
   if(practice===FINAL&&!model.prepare(g.run.seed)){
    home();panel('Game assets','Render unavailable',paragraph('The Ash King is still forming. Reopen the bestiary to retry.'),[['Back',home]],home);return
   }
   g.time=0;g.duration=1;g.traces=2;g.nextWave({w,h})
  }else if(g.run){
+  model.loadShell()
   // Start after the first playable frame, before any boss is needed.
   const seed=g.run.seed
   requestAnimationFrame(()=>requestAnimationFrame(()=>buildKing(id,seed)))
  }
  $('home').hidden=true;$('field').hidden=false;$('hall').hidden=live;video.hidden=!live||!!xr
- $('mode').textContent=g.boss?'Boss':live?'Live':'Quick'
+ $('mode').textContent=g.mid?'Drill':g.boss?'Boss':live?'Live':'Quick'
  $('ar').classList.toggle('on',g.boss);$('ar').setAttribute('aria-pressed',String(g.boss))
  if(duo){
   duo.mount();g.state='scan';$('field').classList.add('duo','combat')
@@ -359,13 +384,30 @@ async function begin(kind,party=null,practice=null){
  if(mode==='level'){scanLevel();$('mode').textContent='Level'}
  lastHud=lastRadar=-100;hallX=hallY=0;resize();model.render(null,w,h,dpr,false);back()
 }
+function restartMid(){
+ const {practice,campaign}=g.mid
+ if(practice!==null)g.time=0
+ input.release();p=null;clearScene()
+ g.events.length=0;g.mid=null;g.run=campaign;startMid(g,practice)
+ lastHud=lastRadar=-100;hud(g,performance.now(),mode,sensors);back()
+}
+function lostMid(){
+ freeze()
+ panel('Mid-boss · '+skins[g.mid.skin].name,'Pack offline',paragraph('All three shields broke. Release the cannon when the warning starts. Fire again once the ring clears.'),[['Retry fight',restartMid],['Main menu',home]],home)
+}
 function won(){
- if(!duo&&g.run?.practice==null)record(g.boss?2:g.run?.index??0)
+ if(!g.mid&&!duo&&g.run?.practice==null)record(g.boss?2:g.run?.index??0)
  if(duo&&!duo.run)record(0)
  freeze();sensors.stop();leaveXR();tracking?.close();tracking=null;resultPanel()
 }
 function resultPanel(){
  const kind=mode
+ if(g.mid){
+  const {practice,skin,pack}=g.mid
+  panel('Practice · '+clock(g.time),'Ghost trapped',paragraph(skins[skin].name+' is sealed. '+pack+' of 3 shields left.'),
+   [['Fight '+skins[1-practice].name,()=>begin('quick',null,null,1-practice)],['Retry fight',()=>begin('quick',null,null,practice)],['Main menu',home]],home,'won')
+  return
+ }
  const run=g.run||duo?.run
  const practice=run?.practice!=null
  const message=practice?run.foe.name+' trapped in '+clock(g.time)+'.':run?
@@ -380,6 +422,8 @@ $('coop').onclick=coopMenu;$('start').onclick=()=>panel('Live AR','Start hunt',
  [['Quick room scan',()=>begin('level')],['Full sweep',()=>begin('live')],['Back',hide]],hide);$('quick').onclick=()=>begin('quick');$('help').onclick=guide
 $('friend').onclick=$('ar').onclick=bossDialog
 function background(){if(xr)return;if(active)pauseMenu();if(dialogKind==='loading')home();sensors.stop()}
+const direct=skins.findIndex(s=>s.id===new URLSearchParams(location.search).get('boss'))
+if(direct>=0)challenge(direct,hide)
 document.addEventListener('visibilitychange',()=>{if(document.hidden)background()})
 window.addEventListener('pagehide',background)
 function pose(now){
@@ -391,7 +435,8 @@ function pose(now){
   if(!g.seen){g.seen=true;audio.play('boss')}
   return {...tracked,boss:true,variant:0,time:g.time,stun:g.state==='stun',clip:0,side:1,sink:0,rush:0}
  }
- return g.boss?{...g.pose(w,h,scare),boss:true}:g.pose(w,h,scare)
+ const projected=g.pose(w,h,scare)
+ return g.mid?midPose(g,projected,w,h,motionPref.matches):g.boss?{...projected,boss:true}:projected
 }
 function updateRadar(now,target){
  if(now-lastRadar<50)return
@@ -432,6 +477,7 @@ function render(now,dt){
  }
  if(levelScan){
   levelScan.frame(g,survey,dt,()=>{
+   if(g.rescanMid){g.rescanMid=false;g.events.length=0;startMid(g)}
    levelScan=null;$('field').classList.remove('scanning')
    $('mapButton').classList.remove('large');$('mapButton').setAttribute('aria-expanded','false')
    input.release();lastHud=-Infinity
@@ -463,21 +509,34 @@ function render(now,dt){
   hallX=-.037*w*Math.sin(g.heading*.052);hallY=.028*h*Math.sin(g.pitch*.065)
   $('hall').style.transform='translate('+hallX+'px,'+hallY+'px)'
  }
- const prev=g.state,prior=g.run?.index
+ if(g.run?.practice===null&&g.run.foe.id==='maw'&&g.state==='trap'&&g.age+dt>=2.25&&!model.shell&&!g.skipMid){
+  freeze()
+  const id=token
+  const retry=async()=>{
+   panel('Blue Maw trapped','Signal rising',paragraph('Loading the mid-boss…'),[['End hunt',home]],home,'loading')
+   const ready=await model.loadShell()
+   if(id!==token)return
+   if(ready)back()
+   else panel('Mid-boss','Signal lost',paragraph('Check your connection and retry. You can also continue to the Cinder Queen.'),[['Retry',retry],['Continue',()=>{g.skipMid=true;back()}],['Main menu',home]],home)
+  }
+  retry();return
+ }
+ const prev=g.state,prior=g.mid?'mid':g.run?.index
  if(g.run&&g.run.practice===null&&model.prepared!==g.run.seed&&!model.lost&&g.time>1&&g.time>(g.retryAt||0)){
   g.retryAt=g.time+4;buildKing(token,g.run.seed)
  }
  p=pose(now)
  const firing=input.firing()&&g.state==='hunt'
- const hit=firing&&beamHit(p,{x:w*.5,y:h*.46})
- g.tick(dt,{pose:p,w,h,hit,firing,kingReady:!!g.run&&model.prepared===g.run.seed&&!model.lost,map:mode==='live'||mode==='level'?survey:null,edge:g.quick?.235:sensors.edge,scare})
+ const hit=firing&&(!g.mid||g.mid.stage==='open')&&beamHit(p,{x:w*.5,y:h*.46})
+ g.tick(dt,{pose:p,w,h,hit,firing,shellReady:!!model.shell&&!g.skipMid,kingReady:!!g.run&&model.prepared===g.run.seed&&!model.lost,map:mode==='live'||mode==='level'?survey:null,edge:g.quick?.235:sensors.edge,scare})
+ if(g.state==='lost'&&g.mid){lostMid();return}
  if(g.state==='lost'){
   const run=g.run,kind=mode
   freeze();sensors.stop();audio.clear()
   panel('Hunt ended',run.foe.name,paragraph('Your pack ran out of power after '+run.caught+' captures. Hold the beam on target during the warning to block an attack.'),
    [['Try again',()=>begin(kind,null,run.practice)],['Main menu',home]],home);return
  }
- if(prev==='trap'&&g.state==='peek')record(prior)
+ if(prev==='trap'&&(g.state==='peek'||g.state==='hunt'))record(prior)
  if(g.state!==prev){p=pose(now);input.release()}
  g.lock=g.state==='stun'&&g.left>.55&&g.aim(p,w,h)&&(!g.boss||!g.moving)
  if(g.state==='won'){won();return}
@@ -494,7 +553,7 @@ function render(now,dt){
  if(p||prev!==g.state||g.boss)model.render(p,w,h,dpr,hit)
  c.clearRect(0,0,w,h)
  updateRadar(now,p)
- c.save();drawFX(c,g,p,w,h,{firing,hit,boss:g.boss||p?.boss});c.restore()
+ c.save();drawFX(c,g,p,w,h,{firing,hit,boss:g.boss||p?.boss,reduced:motionPref.matches});c.restore()
  capture.frame()
 }
 function frame(now){

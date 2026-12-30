@@ -1,0 +1,107 @@
+/* Keep the live scene visible through the reticle and around the readout. */
+#field.duo #shade{background:linear-gradient(#02090c5e,transparent 22%,transparent 76%,#02090c7a)}
+#field.scanning #shade{background:linear-gradient(#00101850,transparent 17%,transparent 83%,#000c1240)}
+#field.scanning :is(#fight,#duoHud,#arenaPads,#sweep,#shutter,#heading,#status,#hint,#ar,.meters,.bottom){display:none!important}
+#field.scanning #mapButton:not(.large){
+ top:calc(env(safe-area-inset-top) + 73px);
+ width:clamp(110px,min(35vw,18vh),174px);
+ left:calc(env(safe-area-inset-left) + 16px);
+ z-index:2
+}
+#field.scanning #mapButton.large{width:min(68vw,37vh,340px);top:39%}
+#field.scanning #mapButton.large~.roomScan .scanAim{visibility:hidden}
+.roomScan{
+ --scanTint:#ffba65;
+ position:absolute;inset:0;pointer-events:none;
+ display:flex;align-items:flex-end;justify-content:center;
+ padding:0 max(13px,env(safe-area-inset-right)) calc(env(safe-area-inset-bottom) + clamp(12px,3vh,30px)) max(13px,env(safe-area-inset-left))
+}
+.roomScan.hasTrack{--scanTint:#84f4ec}
+.scanAim{
+ position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+ width:clamp(94px,33vmin,185px);aspect-ratio:1;
+ color:var(--scanTint);filter:drop-shadow(0 1px 2px #001017b0)
+}
+.scanAim i{position:absolute;width:17%;height:17%;border:2px solid currentColor;opacity:.9}
+.scanAim i:nth-child(1){top:0;left:0;border-width:2px 0 0 2px;border-top-left-radius:9px}
+.scanAim i:nth-child(2){top:0;right:0;border-width:2px 2px 0 0;border-top-right-radius:9px}
+.scanAim i:nth-child(3){bottom:0;left:0;border-width:0 0 2px 2px;border-bottom-left-radius:9px}
+.scanAim i:nth-child(4){bottom:0;right:0;border-width:0 2px 2px 0;border-bottom-right-radius:9px}
+.scanAim span,.scanAim span:after{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);border-radius:50%}
+.scanAim span{width:26px;height:26px;border:2px solid #f3ffff;box-shadow:0 0 0 1px #03232970}
+.scanAim span:after{content:'';width:6px;height:6px;background:currentColor}
+.canPlace .scanAim span{border-color:currentColor;box-shadow:0 0 0 5px #031a235e,0 0 20px #69f7ef73}
+.scanReadout{
+ width:min(100%,452px);padding:15px 18px;
+ color:#f4fbfa;background:#031115c9;border:1px solid #97cacc63;border-radius:12px;
+ -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+ box-shadow:0 4px 20px #02151b36;text-shadow:none
+}
+.scanLine,.scanNumbers{display:flex;align-items:center;justify-content:space-between;gap:6px;font:13px Mono,monospace;text-transform:uppercase;color:#d3e6e8}
+.scanSource,.scanPercent{color:var(--scanTint)}
+.scanSweep{margin-left:auto;padding-right:10px}
+.scanTrack{height:4px;background:#97cacc47;margin:9px 0 13px;border-radius:4px;overflow:hidden}
+.scanTrack i{display:block;height:100%;background:var(--scanTint);transition:width .14s linear}
+.scanTitle{margin:0;font:700 clamp(23px,6vw,30px)/1.08 Cond,sans-serif;text-transform:uppercase;letter-spacing:.025em}
+.scanTip{margin:5px 0 0;font:16px/1.34 Body,sans-serif;color:#def0ef;overflow-wrap:anywhere}
+.scanNumbers{margin-top:13px;color:#bad1d3}
+#hud .scanPlace{
+ width:100%;margin-top:13px;min-height:49px;border:0;border-radius:6px;background:var(--scanTint);color:#011b22;
+ text-transform:uppercase;font:700 22px Cond,sans-serif;letter-spacing:.04em;touch-action:manipulation
+}
+#hud .scanPlace:active{filter:brightness(1.15)}
+@media(max-width:370px),(max-height:680px){
+ .scanReadout{padding:11px 13px}
+ .scanLine,.scanNumbers{font-size:12px}
+ .scanSweep{padding-right:3px}
+ .scanTrack,.scanNumbers,#hud .scanPlace{margin-top:8px}
+ .scanTrack{margin-bottom:8px}
+ .scanTitle{font-size:22px}
+ .scanTip{margin-top:3px;font-size:15px}
+}
+@media(max-height:540px) and (orientation:landscape){
+ #field.scanning #mapButton:not(.large){width:clamp(78px,27vh,116px);top:calc(env(safe-area-inset-top) + 62px)}
+ .roomScan{padding-bottom:calc(env(safe-area-inset-bottom) + 8px)}
+ .scanReadout{width:min(100%,610px);display:grid;grid-template-columns:minmax(0,1fr) 138px;gap:12px;align-items:center}
+ .scanAim{width:clamp(75px,22vh,110px);top:50%}
+ .scanNumbers{margin:0;flex-direction:column;align-items:flex-end;gap:5px}
+ .canPlace .scanNumbers{display:none}
+ #hud .scanPlace{margin:0;font-size:18px;gap:6px}
+ #hud .scanPlace svg{width:18px}
+ .scanTitle{font-size:20px}
+ .scanTip{font-size:14px}
+ .scanTrack{margin:5px 0}
+}
+@media(prefers-reduced-motion:reduce){.scanTrack i{transition:none}}
+
+body.xr,body.xr #app,body.xr #field,#app:xr-overlay{background:transparent!important}
+body.xr #shutter,body.xr #hall,body.xr #camera{display:none!important}
+#field.duo #camera{filter:none;transform:none}
+#field.duo.scanning #mapButton{display:block}
+#field.duo.scanning #recordTime{display:none}
+#field.duo #mapNote{white-space:nowrap}
+#mantle{pointer-events:none}
+
+@media(max-width:940px) and (orientation:landscape){
+ #field.combat:not(.duo) .meters{left:calc(50% - 60px);width:clamp(255px,44vw,355px);top:calc(env(safe-area-inset-top) + 10px);gap:6px}
+ .meter{padding:4px 6px}.meter>div{gap:4px}
+}
+@media(max-width:730px) and (orientation:landscape){
+ #field.combat:not(.duo) .meters{left:50%;width:260px;top:calc(env(safe-area-inset-top) + 63px)}
+ #field.combat .meters .meter{letter-spacing:0;font-size:11px}
+}
+#preview video{background:#040808;aspect-ratio:auto}
+
+#message .loadout{width:100%;justify-content:flex-start;background:linear-gradient(115deg,#23373b,#101a20);padding:8px 12px;gap:16px;text-align:left}
+#message .loadout img{width:46px;height:58px}
+.loadout span{font:700 21px Cond;letter-spacing:.04em;color:white;text-transform:uppercase}
+.loadout small{display:block;color:#bfd3d4;font:14px Body;text-transform:none;letter-spacing:normal}
+.loadout svg{margin-left:auto;color:var(--orange)}
+.rig-view{position:relative;height:auto;aspect-ratio:360/215;overflow:hidden;border:1px solid #59889561;border-radius:8px;
+ background:linear-gradient(#5da3b40b 1px,transparent 1px) center/22px 22px,linear-gradient(90deg,#5da3b40b 1px,transparent 1px) center/22px 22px,radial-gradient(ellipse at 44% 55%,#264348,#0a161a)}
+#message .rig-view img{position:absolute;object-fit:contain;max-height:none;filter:drop-shadow(0 6px 6px #0009)}
+#message .rig-view .rig-pack{inset:6% auto auto 3%;width:54%;height:82%}
+#message .rig-view .rig-rod{inset:4% auto auto 58%;width:39%;height:91%;transform:rotate(-22deg)}
+.rig-view .supply{position:absolute;inset:0;width:100%;height:100%}
+.rig-view .charge-test{display:none}
+.rig-view.demo .charge-test{display:block}

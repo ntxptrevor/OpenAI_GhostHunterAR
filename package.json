@@ -1,0 +1,19 @@
+{
+  "name": "ghost-game-ar",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Ghost Scanner camera game, browser runtime and offline development checks",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "start": "node tools/preview.mjs",
+    "preview": "node tools/preview.mjs",
+    "lan": "node tools/preview.mjs --lan",
+    "verify": "node tools/verify.mjs",
+    "test": "node tools/test.mjs",
+    "integrity": "node tools/integrity.mjs",
+    "snapshot": "node tools/integrity.mjs --write"
+  }
+}

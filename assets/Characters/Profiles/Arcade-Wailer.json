@@ -1,0 +1,29 @@
+{
+  "file": "Arcade-Wailer",
+  "series": "Arcade",
+  "look": {
+    "name": "Wailer",
+    "kind": 1,
+    "level": 1,
+    "seed": 3787166261,
+    "hue": [
+      0.18,
+      0.82,
+      1
+    ],
+    "accent": [
+      0.49,
+      1,
+      1
+    ],
+    "sub": false,
+    "final": false
+  },
+  "seed": 3,
+  "n": 7099,
+  "triangles": 13724,
+  "headStart": 7099,
+  "bodyCount": 41172,
+  "mesh": "Characters/Arcade/Arcade-Wailer.glb",
+  "portrait": "Characters/Portraits/Arcade-Wailer.png"
+}

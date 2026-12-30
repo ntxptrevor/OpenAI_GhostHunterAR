@@ -1,0 +1,8 @@
+qrcode-generator 2.0.4, copyright (c) 2009 Kazuhiko Arase
+https://github.com/kazuhikoarase/qrcode-generator
+dist/qrcode.mjs is included as qrcode.js under the MIT license, in qrcode-generator-LICENSE.txt.
+
+jsQR 1.4.0, Cozmo and contributors
+https://github.com/cozmo/jsQR
+dist/jsQR.js is included under Apache License 2.0, in jsQR-LICENSE.txt.
+The UMD wrapper was replaced with an ES module default export for local use.

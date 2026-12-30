@@ -1,3 +1,4 @@
+import {skins} from './midboss.js'
 import {instructions,clamp} from './hunt.js'
 const el=id=>document.getElementById(id)
 const pct=v=>Math.round(100*clamp(v))+'%'
@@ -29,6 +30,16 @@ export function hud(g,now,mode,sensors){
   el('healthBar').style.setProperty('--hp',run.hp+'%')
   el('encounter').classList.toggle('risk',run.hp<=30)
   el('encounter').classList.toggle('threat',!!run.warning)
+ }
+ const m=g.mid
+ el('field').classList.toggle('mid',!!m)
+ el('midReadout').hidden=!m
+ if(m){
+  label('midName',skins[m.skin].name);label('midPhase','Phase '+(m.phase+1)+'/2')
+  const r=el('midReadout'),pack=el('midPack')
+  r.classList.toggle('danger',m.stage==='warn'||m.stage==='pulse')
+  pack.setAttribute('aria-label',m.pack+' of 3 pack shields')
+  for(let i=0;i<3;i++)pack.children[i].classList.toggle('empty',i>=m.pack)
  }
  const combat=!['sweep','peek'].includes(g.state)
  el('field').classList.toggle('combat',combat)

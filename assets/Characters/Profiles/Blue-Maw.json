@@ -1,0 +1,34 @@
+{
+  "file": "Blue-Maw",
+  "series": "Campaign",
+  "index": 4,
+  "seed": 14509,
+  "skin": {
+    "tint": [
+      0.18955241487920285,
+      0.539156966465434,
+      1
+    ],
+    "color": "#3389ff",
+    "pattern": 1,
+    "vein": 12.94620030745864,
+    "variant": 2
+  },
+  "profile": {
+    "id": "maw",
+    "name": "Blue Maw",
+    "height": 2.4384,
+    "hold": 2.75,
+    "pace": 1.45,
+    "attack": "Bite",
+    "delay": 2.25,
+    "damage": 18,
+    "tint": "#3389ff",
+    "tip": "Eight feet tall, with a jaw that opens almost to its ribs. Interrupt the bite by keeping the beam on its throat."
+  },
+  "n": 3823,
+  "triangles": 5624,
+  "mesh": "Characters/Campaign/Blue-Maw.glb",
+  "portrait": "Characters/Portraits/Blue-Maw.png",
+  "wave": 5
+}

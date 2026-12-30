@@ -1,0 +1,29 @@
+{
+  "file": "Arcade-Hexwing",
+  "series": "Arcade",
+  "look": {
+    "name": "Hexwing",
+    "kind": 5,
+    "level": 5,
+    "seed": 1710001008,
+    "hue": [
+      0.52,
+      0.19,
+      0.95
+    ],
+    "accent": [
+      0.96,
+      0.32,
+      1
+    ],
+    "sub": false,
+    "final": false
+  },
+  "seed": 3,
+  "n": 8470,
+  "triangles": 15936,
+  "headStart": 8470,
+  "bodyCount": 47808,
+  "mesh": "Characters/Arcade/Arcade-Hexwing.glb",
+  "portrait": "Characters/Portraits/Arcade-Hexwing.png"
+}

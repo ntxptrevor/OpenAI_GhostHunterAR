@@ -1,0 +1,14 @@
+{
+  "series": "Midboss",
+  "profile": {
+    "id": "ratchet-maw",
+    "name": "Ratchet Maw",
+    "tint": "#ff8b35",
+    "attack": "Arc surge",
+    "tip": "At half charge, the ghost takes on a mechanical shell. Release during the surge and trap it once stunned."
+  },
+  "skin": 1,
+  "portrait": "Characters/Portraits/ratchet-maw.webp",
+  "mesh": "Characters/Midboss/shell.bin",
+  "rig": "Characters/Midboss/joints.json"
+}

@@ -1,0 +1,29 @@
+{
+  "file": "Arcade-Night-Nurse",
+  "series": "Arcade",
+  "look": {
+    "name": "Night Nurse",
+    "kind": 3,
+    "level": 3,
+    "seed": 2737753691,
+    "hue": [
+      0.94,
+      0.12,
+      0.41
+    ],
+    "accent": [
+      1,
+      0.24,
+      0.38
+    ],
+    "sub": false,
+    "final": false
+  },
+  "seed": 3,
+  "n": 8030,
+  "triangles": 15156,
+  "headStart": 8030,
+  "bodyCount": 45468,
+  "mesh": "Characters/Arcade/Arcade-Night-Nurse.glb",
+  "portrait": "Characters/Portraits/Arcade-Night-Nurse.png"
+}

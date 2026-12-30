@@ -1,0 +1,34 @@
+{
+  "file": "Hollow-Stag",
+  "series": "Campaign",
+  "index": 6,
+  "seed": 14509,
+  "skin": {
+    "tint": [
+      0.36846523412711485,
+      0.9768932904511982,
+      0.6202766984999181
+    ],
+    "color": "#54f2ae",
+    "pattern": 0,
+    "vein": 21.418221198953688,
+    "variant": 2
+  },
+  "profile": {
+    "id": "stag",
+    "name": "Hollow Stag",
+    "height": 2.28,
+    "hold": 2.9,
+    "pace": 2.8,
+    "attack": "Gore",
+    "delay": 2.8,
+    "damage": 16,
+    "tint": "#54f2ae",
+    "tip": "Watch the antlers. This hunter changes direction before charging. Aim for the ribs."
+  },
+  "n": 3244,
+  "triangles": 4844,
+  "mesh": "Characters/Campaign/Hollow-Stag.glb",
+  "portrait": "Characters/Portraits/Hollow-Stag.png",
+  "wave": 7
+}

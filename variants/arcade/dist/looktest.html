@@ -1,0 +1,39 @@
+<!DOCTYPE html><html lang="en"><head><meta name="viewport" content="width=device-width"><style>
+body{margin:0;background:#131919;color:#f4f4ee;font:17px sans-serif}
+main{display:grid;grid-template-columns:repeat(4,296px);gap:8px}
+section{background:#111 url(hall.webp) center/cover;position:relative}
+canvas{display:block;width:296px;height:368px}
+b{position:absolute;background:#020808a8;padding:5px;bottom:4px}
+</style></head><body><p id="status">Loading</p><main></main>
+<script type="module">
+import {Specter} from './specter.js'
+import {Evolution} from './evolution.js'
+const msg=document.querySelector('#status')
+async function show(){
+ const c=document.createElement('canvas');c.width=444;c.height=552
+ const m=new Specter(c);await m.load()
+ function paint(e,biting=false){
+  const box=document.createElement('section'),stage=document.createElement('canvas'),text=document.createElement('b')
+  document.querySelector('main').append(box);box.append(stage,text)
+  text.textContent=e.name+(biting?' · BITE':'')
+  stage.width=c.width;stage.height=c.height
+  m.render({x:148,y:176,time:.52,size:e.final?303:267,spin:.04,stun:false,clip:0,side:1,variant:0,rush:0,sink:0,bite:biting?1:0,look:e.look},296,368,1.5,false)
+  stage.getContext('2d').drawImage(c,0,0)
+ }
+ let seed=1
+ while(new Evolution(seed).count<5)seed++
+ let e=new Evolution(seed)
+ msg.textContent='Warming'
+ await e.start(m)
+ msg.textContent='Boss ready '+e.ready+' '+(e.error?.message||'')
+ for(let i=0;i<5;i++){paint(e,i===1);e.next()}
+ paint(e)
+ for(let j=0;j<2;j++){
+  let e2=new Evolution(811+j)
+  await e2.start(m)
+  for(let a=0;a<e2.count;a++)e2.next()
+  paint(e2)
+ }
+}
+show().catch(e=>msg.textContent=e.stack)
+</script></body></html>

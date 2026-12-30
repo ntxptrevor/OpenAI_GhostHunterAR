@@ -1,0 +1,29 @@
+{
+  "file": "Arcade-Night-Baron",
+  "series": "Arcade",
+  "look": {
+    "name": "Night Baron",
+    "kind": 7,
+    "level": 7,
+    "seed": 3090657413,
+    "hue": [
+      0.91,
+      0.06,
+      0.14
+    ],
+    "accent": [
+      1,
+      0.45,
+      0.08
+    ],
+    "sub": true,
+    "final": false
+  },
+  "seed": 3,
+  "n": 8560,
+  "triangles": 16056,
+  "headStart": 8560,
+  "bodyCount": 48168,
+  "mesh": "Characters/Arcade/Arcade-Night-Baron.glb",
+  "portrait": "Characters/Portraits/Arcade-Night-Baron.png"
+}

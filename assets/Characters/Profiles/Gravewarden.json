@@ -1,0 +1,37 @@
+{
+  "file": "Gravewarden",
+  "series": "Campaign",
+  "index": 2,
+  "seed": 14509,
+  "skin": {
+    "tint": [
+      1,
+      0.5444500789889226,
+      0.20199450814723968
+    ],
+    "color": "#ff8e33",
+    "pattern": 2,
+    "vein": 18.47417941596359,
+    "variant": 0
+  },
+  "profile": {
+    "id": "warden",
+    "name": "Gravewarden",
+    "height": 2.6,
+    "hold": 3.6,
+    "pace": 0.65,
+    "attack": "Shield slam",
+    "delay": 2.8,
+    "damage": 16,
+    "tint": "#ff8e33",
+    "boss": true,
+    "tip": "A skull in blackened armor. Keep the beam on the breastplate to break the shield before it slams shut."
+  },
+  "n": 35407,
+  "triangles": 67167,
+  "headStart": 13331,
+  "bodyCount": 75915,
+  "mesh": "Characters/Campaign/Gravewarden.glb",
+  "portrait": "Characters/Portraits/Gravewarden.png",
+  "wave": 3
+}

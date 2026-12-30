@@ -1,0 +1,415 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GhostHuntAR · Asset library</title>
+<style>
+@font-face{font-family:Cond;src:url('../dist/barlow-condensed.woff')}@font-face{font-family:Mono;src:url('../dist/dm-mono.woff')}
+*{box-sizing:border-box}html{background:#090f13;color:#f6f6ed;font:16px/1.5 system-ui,sans-serif;color-scheme:dark;scroll-padding-top:78px}body{margin:auto;max-width:1300px;padding:0 4vw 5em}header,nav,.foot,.links,.bar{display:flex;align-items:center;gap:18px;flex-wrap:wrap}header{justify-content:space-between;padding:22px 0}header img{height:27px;filter:invert(1)}header b{font:24px Cond;display:flex;align-items:center;gap:10px}label,small,nav,button,.links,.foot,.bar{font:12px/1.5 Mono,monospace;text-transform:uppercase;letter-spacing:.06em}small{color:#92c9cc}nav{border-block:1px solid #2b3a41;position:sticky;top:0;background:#090f13fa;z-index:2;gap:25px;padding:14px 0;overflow:auto;flex-wrap:nowrap;white-space:nowrap}nav a{color:#d8e8ec}
+h1,h2,h3{font-family:Cond,Impact,sans-serif;line-height:1;margin:0;text-transform:uppercase}h1{font-size:clamp(48px,6.8vw,96px);letter-spacing:-.015em;margin:16px 0}h2{font-size:clamp(32px,4.5vw,58px);margin:58px 0 18px}h3{font-size:26px}p{color:#b3c4cc;margin:.65em 0 1.1em;max-width:65ch}a{color:#87ebee;text-underline-offset:4px}a:hover{color:#ffb151}nav a,.links a,header a{text-decoration:none}button{background:#ffac50;color:#13181a;border-radius:4px;border:0;font-weight:bold;cursor:pointer;padding:13px 19px}button:hover{background:#ffd198}a:focus-visible,button:focus-visible{outline:3px solid #fed9aa;outline-offset:3px}
+.hero{display:grid;grid-template-columns:.92fr 1.08fr;align-items:center;gap:5%;padding:36px 0;border-bottom:1px solid #2b3a41}.bench{position:relative;background:radial-gradient(ellipse at 50% 60%,#1c3048,#101b26 60%,#0e151d);border:1px solid #334956;border-radius:12px;overflow:hidden}.bench:before{position:absolute;inset:0;content:"";background-image:linear-gradient(#86d5ff0b 1px,transparent 1px),linear-gradient(90deg,#86d5ff0b 1px,transparent 1px);background-size:25px 25px;pointer-events:none}.bench canvas{width:100%;display:block}.bar{border-top:1px solid #34434f;padding:12px;position:relative;justify-content:space-between}.bar input{flex:1;width:80px;accent-color:#94edff}.hero .links{margin-top:20px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.grid.tight{grid-template-columns:repeat(4,minmax(0,1fr))}
+article{border:1px solid #293841;border-radius:9px;background:#0e191f;overflow:hidden;display:flex;flex-direction:column}article .art{display:block;background:radial-gradient(ellipse at center,color-mix(in srgb,var(--glow,#71c4ec) 14%,#10191f),#0a1218 72%);overflow:hidden}.art img{display:block;width:100%;height:100%;aspect-ratio:1.05;object-fit:contain;transition:transform .24s}.art:hover img{transform:scale(1.055)}.data{padding:15px 17px;display:flex;flex:1;flex-direction:column;align-items:flex-start}.data small{color:var(--glow,#8ed6e9);margin-bottom:8px}.data p{font-size:14px}.data .links{margin-top:auto}.links{gap:14px}details{margin-top:22px;border-top:1px solid #263841;padding-top:14px}summary{cursor:pointer;color:#ffb15d;margin-bottom:14px}.tight h3{font-size:21px}.tight .art img{aspect-ratio:1.55;padding:10px}.sound{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#20343c}.cue{background:#101b22;display:grid;grid-template-columns:1fr minmax(165px,52%);gap:10px;align-items:center;padding:12px 16px;font-size:14px}.cue a{display:block;overflow-wrap:anywhere}.cue small{font-size:10px}.cue audio{width:100%;height:34px}footer{margin-top:48px;border-top:1px solid #32444f;padding-top:18px}.foot{margin-top:10px}.gear h3{margin-bottom:13px}.gear .art img{padding:12px}.orange{color:#ffad5e}@media(max-width:850px){.hero{display:block}.bench{margin-top:24px}.grid,.grid.tight{grid-template-columns:1fr 1fr}.sound{grid-template-columns:1fr}.grid{gap:10px}.data{padding:12px}.links,small,nav{font-size:11px}nav{gap:17px}.art img{aspect-ratio:1}.data p{font-size:13px}h3{font-size:23px}.cue{padding:10px}.hero p{font-size:15px}header{gap:6px}}@media(max-width:470px){.grid.main,.grid.gear{grid-template-columns:1fr}.grid.main .art img{height:245px}.bar{gap:8px}.bar button{padding:10px 11px}.tight h3{font-size:18px}.cue{font-size:13px}}@media(prefers-reduced-motion:reduce){.art img{transition:none}.art:hover img{transform:none}}
+</style>
+<header><b><img src="Weapons/Icons/ghost.svg" alt="">GHOSTHUNTAR</b><small>Asset library &nbsp; / &nbsp; 29 DEC 2026</small></header>
+<nav><a href="#trap">Trap</a><a href="#cast">Campaign</a><a href="#extras">Other forms</a><a href="#gear">Weapons</a><a href="#sound">Sound</a><a href="#files">Source files</a></nav>
+<section class="hero" id="trap"><div><small class="orange">Equipment &nbsp; / &nbsp; TC-02</small><h1>Capture trap</h1>
+<p>Play the full throw and capture, or drag the slider to inspect the doors, field and lock. The green lamp confirms a successful seal.</p>
+<div class="links"><a href="Weapons/Models/Capture-Trap.glb">Animated GLB</a><a href="Weapons/Trap/Open.png">Open PNG</a><a href="Sound/Rendered/trap-cycle.wav">WAV</a><a href="Source/Integrated/dist/trap.js">Code</a></div></div>
+<div class="bench"><canvas id="trapCanvas" width="1080" height="645" aria-label="Trap demonstration"></canvas><div class="bar"><button id="fire">▶ Test trap</button><input id="scrub" aria-label="Capture timeline" type="range" min="0" max="2800" step="1" value="0"><output id="phase">Ready</output></div></div></section>
+<h2 id="cast">Campaign</h2><p>Six spirits and three bosses in encounter order. Each profile includes its attack, hit points dealt and beam time needed to stun it.</p>
+<div class="grid main">
+<article style="--glow:#58deea"><a class="art" href="Characters/Portraits/Wailer.png"><img loading="lazy" src="Characters/Portraits/Wailer.png" alt="Wailer"></a><div class="data"><small>01 / Spirit</small><h3>Wailer</h3><p>Howl · 8 HP · 1.8 s<br>A drifting shroud. Keep the chest in the crosshair to stop its howl.</p><div class="links"><a href="Characters/Portraits/Wailer.png">png</a><a href="Characters/Campaign/Wailer.glb">glb</a><a href="Characters/Profiles/Wailer.json">Profile</a></div></div></article>
+<article style="--glow:#ae66ef"><a class="art" href="Characters/Portraits/Gazer.png"><img loading="lazy" src="Characters/Portraits/Gazer.png" alt="Gazer"></a><div class="data"><small>02 / Spirit</small><h3>Gazer</h3><p>Eye pulse · 10 HP · 2.25 s<br>Its wings lift the eye in short arcs. Track it through the turn to interrupt its pulse.</p><div class="links"><a href="Characters/Portraits/Gazer.png">png</a><a href="Characters/Campaign/Gazer.glb">glb</a><a href="Characters/Profiles/Gazer.json">Profile</a></div></div></article>
+<article style="--glow:#ff8e33"><a class="art" href="Characters/Portraits/Gravewarden.png"><img loading="lazy" src="Characters/Portraits/Gravewarden.png" alt="Gravewarden"></a><div class="data"><small>03 / Boss</small><h3>Gravewarden</h3><p>Shield slam · 16 HP · 3.6 s<br>A skull in blackened armor. Keep the beam on the breastplate to break the shield before it slams shut.</p><div class="links"><a href="Characters/Portraits/Gravewarden.png">png</a><a href="Characters/Campaign/Gravewarden.glb">glb</a><a href="Characters/Profiles/Gravewarden.json">Profile</a></div></div></article>
+<article style="--glow:#bdd78a"><a class="art" href="Characters/Portraits/Pale-Widow.png"><img loading="lazy" src="Characters/Portraits/Pale-Widow.png" alt="Pale Widow"></a><div class="data"><small>04 / Spirit</small><h3>Pale Widow</h3><p>Web snare · 11 HP · 2.45 s<br>Six reaching arms shield the central eye. Aim between the claws as it scuttles sideways.</p><div class="links"><a href="Characters/Portraits/Pale-Widow.png">png</a><a href="Characters/Campaign/Pale-Widow.glb">glb</a><a href="Characters/Profiles/Pale-Widow.json">Profile</a></div></div></article>
+<article style="--glow:#3389ff"><a class="art" href="Characters/Portraits/Blue-Maw.png"><img loading="lazy" src="Characters/Portraits/Blue-Maw.png" alt="Blue Maw"></a><div class="data"><small>05 / Spirit</small><h3>Blue Maw</h3><p>Bite · 18 HP · 2.75 s<br>Eight feet tall, with a jaw that opens almost to its ribs. Interrupt the bite by keeping the beam on its throat.</p><div class="links"><a href="Characters/Portraits/Blue-Maw.png">png</a><a href="Characters/Campaign/Blue-Maw.glb">glb</a><a href="Characters/Profiles/Blue-Maw.json">Profile</a></div></div></article>
+<article style="--glow:#ff5027"><a class="art" href="Characters/Portraits/Cinder-Queen.png"><img loading="lazy" src="Characters/Portraits/Cinder-Queen.png" alt="Cinder Queen"></a><div class="data"><small>06 / Boss</small><h3>Cinder Queen</h3><p>Firestorm · 21 HP · 4.6 s<br>Hot spines fan out before a barrage. Sustain the beam through the warning to deflect the fire.</p><div class="links"><a href="Characters/Portraits/Cinder-Queen.png">png</a><a href="Characters/Campaign/Cinder-Queen.glb">glb</a><a href="Characters/Profiles/Cinder-Queen.json">Profile</a></div></div></article>
+<article style="--glow:#54f2ae"><a class="art" href="Characters/Portraits/Hollow-Stag.png"><img loading="lazy" src="Characters/Portraits/Hollow-Stag.png" alt="Hollow Stag"></a><div class="data"><small>07 / Spirit</small><h3>Hollow Stag</h3><p>Gore · 16 HP · 2.9 s<br>Watch the antlers. This hunter changes direction before charging. Aim for the ribs.</p><div class="links"><a href="Characters/Portraits/Hollow-Stag.png">png</a><a href="Characters/Campaign/Hollow-Stag.glb">glb</a><a href="Characters/Profiles/Hollow-Stag.json">Profile</a></div></div></article>
+<article style="--glow:#f3559b"><a class="art" href="Characters/Portraits/Wire-Oracle.png"><img loading="lazy" src="Characters/Portraits/Wire-Oracle.png" alt="Wire Oracle"></a><div class="data"><small>08 / Spirit</small><h3>Wire Oracle</h3><p>Arc flash · 18 HP · 3.2 s<br>Focusing lenses and live cables surround the core. Pin the central lens to ground its charge.</p><div class="links"><a href="Characters/Portraits/Wire-Oracle.png">png</a><a href="Characters/Campaign/Wire-Oracle.glb">glb</a><a href="Characters/Profiles/Wire-Oracle.json">Profile</a></div></div></article>
+<article style="--glow:#ff3e24"><a class="art" href="Characters/Portraits/Ash-King.png"><img loading="lazy" src="Characters/Portraits/Ash-King.png" alt="Ash King"></a><div class="data"><small>09 / Boss</small><h3>Ash King</h3><p>Twin lasers · 26 HP · 6.35 s<br>A towering horned demon with twin eye beams. Its crown, spines, skin and fire change every hunt. Hold on target through each laser warning.</p><div class="links"><a href="Characters/Portraits/Ash-King.png">png</a><a href="Characters/Campaign/Ash-King.glb">glb</a><a href="Characters/Profiles/Ash-King.json">Profile</a></div></div></article>
+</div>
+<h2 id="extras">Other forms</h2><p>The two mid-boss skins share an articulated mesh. The alternate arcade set below uses its own generator and encounter rules.</p>
+<div class="grid ">
+<article style="--glow:#a7fb59"><a class="art" href="Characters/Portraits/mandonlax.webp"><img loading="lazy" src="Characters/Portraits/mandonlax.webp" alt="Mandonlax"></a><div class="data"><small>Mid-boss</small><h3>Mandonlax</h3><p>Bile surge · The first form of the solo mid-boss. Release the cannon on the warning. Fire again as soon as the ring fades.</p><div class="links"><a href="Characters/Portraits/mandonlax.webp">webp</a><a href="Characters/Midboss/shell.bin">bin</a><a href="Characters/Profiles/mandonlax.json">Profile</a></div></div></article>
+<article style="--glow:#ff8b35"><a class="art" href="Characters/Portraits/ratchet-maw.webp"><img loading="lazy" src="Characters/Portraits/ratchet-maw.webp" alt="Ratchet Maw"></a><div class="data"><small>Mid-boss</small><h3>Ratchet Maw</h3><p>Arc surge · At half charge, the ghost takes on a mechanical shell. Release during the surge and trap it once stunned.</p><div class="links"><a href="Characters/Portraits/ratchet-maw.webp">webp</a><a href="Characters/Midboss/shell.bin">bin</a><a href="Characters/Profiles/ratchet-maw.json">Profile</a></div></div></article>
+</div>
+<details><summary>11 alternate arcade forms</summary>
+<div class="grid ">
+<article style="--glow:#93e3ee"><a class="art" href="Characters/Portraits/Arcade-Wailer.png"><img loading="lazy" src="Characters/Portraits/Arcade-Wailer.png" alt="Wailer"></a><div class="data"><small>Arcade</small><h3>Wailer</h3><p>Seed 3 · 13,724 triangles</p><div class="links"><a href="Characters/Portraits/Arcade-Wailer.png">png</a><a href="Characters/Arcade/Arcade-Wailer.glb">glb</a><a href="Characters/Profiles/Arcade-Wailer.json">Profile</a></div></div></article>
+<article style="--glow:#93e3ee"><a class="art" href="Characters/Portraits/Arcade-Blue-Maw.png"><img loading="lazy" src="Characters/Portraits/Arcade-Blue-Maw.png" alt="Blue Maw"></a><div class="data"><small>Arcade</small><h3>Blue Maw</h3><p>Seed 3 · 18,736 triangles</p><div class="links"><a href="Characters/Portraits/Arcade-Blue-Maw.png">png</a><a href="Characters/Arcade/Arcade-Blue-Maw.glb">glb</a><a href="Characters/Profiles/Arcade-Blue-Maw.json">Profile</a></div></div></article>
+<article style="--glow:#93e3ee"><a class="art" href="Characters/Portraits/Arcade-Night-Nurse.png"><img loading="lazy" src="Characters/Portraits/Arcade-Night-Nurse.png" alt="Night Nurse"></a><div class="data"><small>Arcade</small><h3>Night Nurse</h3><p>Seed 3 · 15,156 triangles</p><div class="links"><a href="Characters/Portraits/Arcade-Night-Nurse.png">png</a><a href="Characters/Arcade/Arcade-Night-Nurse.glb">glb</a><a href="Characters/Profiles/Arcade-Night-Nurse.json">Profile</a></div></div></article>
+<article style="--glow:#93e3ee"><a class="art" href="Characters/Portraits/Arcade-Bell-Widow.png"><img loading="lazy" src="Characters/Portraits/Arcade-Bell-Widow.png" alt="Bell Widow"></a><div class="data"><small>Arcade</small><h3>Bell Widow</h3><p>Seed 3 · 18,896 triangles</p><div class="links"><a href="Characters/Portraits/Arcade-Bell-Widow.png">png</a><a href="Characters/Arcade/Arcade-Bell-Widow.glb">glb</a><a href="Characters/Profiles/Arcade-Bell-Widow.json">Profile</a></div></div></article>
+<article style="--glow:#93e3ee"><a class="art" href="Characters/Portraits/Arcade-Hexwing.png"><img loading="lazy" src="Characters/Portraits/Arcade-Hexwing.png" alt="Hexwing"></a><div class="data"><small>Arcade</small><h3>Hexwing</h3><p>Seed 3 · 15,936 triangles</p><div class="links"><a href="Characters/Portraits/Arcade-Hexwing.png">png</a><a href="Characters/Arcade/Arcade-Hexwing.glb">glb</a><a href="Characters/Profiles/Arcade-Hexwing.json">Profile</a></div></div></article>
+<article style="--glow:#93e3ee"><a class="art" href="Characters/Portraits/Arcade-Widow-Queen.png"><img loading="lazy" src="Characters/Portraits/Arcade-Widow-Queen.png" alt="Widow Queen"></a><div class="data"><small>Sub-boss</small><h3>Widow Queen</h3><p>Seed 3 · 18,992 triangles</p><div class="links"><a href="Characters/Portraits/Arcade-Widow-Queen.png">png</a><a href="Characters/Arcade/Arcade-Widow-Queen.glb">glb</a><a href="Characters/Profiles/Arcade-Widow-Queen.json">Profile</a></div></div></article>
+<article style="--glow:#93e3ee"><a class="art" href="Characters/Portraits/Arcade-Night-Baron.png"><img loading="lazy" src="Characters/Portraits/Arcade-Night-Baron.png" alt="Night Baron"></a><div class="data"><small>Sub-boss</small><h3>Night Baron</h3><p>Seed 3 · 16,056 triangles</p><div class="links"><a href="Characters/Portraits/Arcade-Night-Baron.png">png</a><a href="Characters/Arcade/Arcade-Night-Baron.glb">glb</a><a href="Characters/Profiles/Arcade-Night-Baron.json">Profile</a></div></div></article>
+<article style="--glow:#93e3ee"><a class="art" href="Characters/Portraits/Arcade-Blood-Regent.png"><img loading="lazy" src="Characters/Portraits/Arcade-Blood-Regent.png" alt="Blood Regent"></a><div class="data"><small>Regent</small><h3>Blood Regent</h3><p>Seed 5 · 79,049 triangles</p><div class="links"><a href="Characters/Portraits/Arcade-Blood-Regent.png">png</a><a href="Characters/Arcade/Arcade-Blood-Regent.glb">glb</a><a href="Characters/Profiles/Arcade-Blood-Regent.json">Profile</a></div></div></article>
+<article style="--glow:#93e3ee"><a class="art" href="Characters/Portraits/Arcade-Bone-Regent.png"><img loading="lazy" src="Characters/Portraits/Arcade-Bone-Regent.png" alt="Bone Regent"></a><div class="data"><small>Regent</small><h3>Bone Regent</h3><p>Seed 18 · 74,709 triangles</p><div class="links"><a href="Characters/Portraits/Arcade-Bone-Regent.png">png</a><a href="Characters/Arcade/Arcade-Bone-Regent.glb">glb</a><a href="Characters/Profiles/Arcade-Bone-Regent.json">Profile</a></div></div></article>
+<article style="--glow:#93e3ee"><a class="art" href="Characters/Portraits/Arcade-Cinder-Regent.png"><img loading="lazy" src="Characters/Portraits/Arcade-Cinder-Regent.png" alt="Cinder Regent"></a><div class="data"><small>Regent</small><h3>Cinder Regent</h3><p>Seed 19 · 77,125 triangles</p><div class="links"><a href="Characters/Portraits/Arcade-Cinder-Regent.png">png</a><a href="Characters/Arcade/Arcade-Cinder-Regent.glb">glb</a><a href="Characters/Profiles/Arcade-Cinder-Regent.json">Profile</a></div></div></article>
+<article style="--glow:#93e3ee"><a class="art" href="Characters/Portraits/Arcade-Iron-Regent.png"><img loading="lazy" src="Characters/Portraits/Arcade-Iron-Regent.png" alt="Iron Regent"></a><div class="data"><small>Regent</small><h3>Iron Regent</h3><p>Seed 3 · 75,773 triangles</p><div class="links"><a href="Characters/Portraits/Arcade-Iron-Regent.png">png</a><a href="Characters/Arcade/Arcade-Iron-Regent.glb">glb</a><a href="Characters/Profiles/Arcade-Iron-Regent.json">Profile</a></div></div></article>
+</div>
+</details>
+<details><summary>Original colors, attack poses and concept art</summary><div class="grid tight">
+<article><a class="art" href="Characters/Portraits/Wailer-Cyan.png"><img loading="lazy" src="Characters/Portraits/Wailer-Cyan.png" alt="Wailer Cyan"></a><div class="data"><h3>Wailer Cyan</h3></div></article>
+<article><a class="art" href="Characters/Portraits/Wailer-Mint.png"><img loading="lazy" src="Characters/Portraits/Wailer-Mint.png" alt="Wailer Mint"></a><div class="data"><h3>Wailer Mint</h3></div></article>
+<article><a class="art" href="Characters/Portraits/Wailer-Violet.png"><img loading="lazy" src="Characters/Portraits/Wailer-Violet.png" alt="Wailer Violet"></a><div class="data"><h3>Wailer Violet</h3></div></article>
+<article><a class="art" href="Characters/Portraits/Arcade-Blue-Maw-Bite.png"><img loading="lazy" src="Characters/Portraits/Arcade-Blue-Maw-Bite.png" alt="Arcade Blue Maw Bite"></a><div class="data"><h3>Arcade Blue Maw Bite</h3></div></article>
+<article><a class="art" href="Characters/Portraits/Blue-Maw-Bite.png"><img loading="lazy" src="Characters/Portraits/Blue-Maw-Bite.png" alt="Blue Maw Bite"></a><div class="data"><h3>Blue Maw Bite</h3></div></article>
+<article><a class="art" href="Characters/Portraits/Diadem.png"><img loading="lazy" src="Characters/Portraits/Diadem.png" alt="Diadem"></a><div class="data"><h3>Diadem</h3></div></article>
+<article><a class="art" href="Characters/cover.png"><img loading="lazy" src="Characters/cover.png" alt="cover"></a><div class="data"><h3>cover</h3></div></article>
+<article><a class="art" href="Characters/iron.png"><img loading="lazy" src="Characters/iron.png" alt="iron"></a><div class="data"><h3>iron</h3></div></article>
+<article><a class="art" href="Characters/Concepts/Costume.png"><img loading="lazy" src="Characters/Concepts/Costume.png" alt="Costume"></a><div class="data"><h3>Costume</h3></div></article>
+<article><a class="art" href="Characters/Concepts/Ghost-Bear.png"><img loading="lazy" src="Characters/Concepts/Ghost-Bear.png" alt="Ghost Bear"></a><div class="data"><h3>Ghost Bear</h3></div></article>
+<article><a class="art" href="Characters/Concepts/Ghost-Costume.png"><img loading="lazy" src="Characters/Concepts/Ghost-Costume.png" alt="Ghost Costume"></a><div class="data"><h3>Ghost Costume</h3></div></article>
+</div></details>
+<h2 id="gear">Weapons & effects</h2><div class="grid gear">
+<article><a class="art" href="Weapons/rod.png"><img loading="lazy" src="Weapons/rod.png" alt="Proton Cannon"></a><div class="data"><h3>Proton Cannon</h3><div class="links"><a href="Weapons/rod.png">PNG</a><a href="Weapons/Models/Proton-Cannon.glb">GLB</a><a href="Weapons/rod.webp">WebP</a></div></div></article>
+<article><a class="art" href="Weapons/pack.png"><img loading="lazy" src="Weapons/pack.png" alt="Proton Pack"></a><div class="data"><h3>Proton Pack</h3><div class="links"><a href="Weapons/pack.png">PNG</a><a href="Weapons/Models/Proton-Pack.glb">GLB</a><a href="Weapons/pack.webp">WebP</a></div></div></article>
+<article><a class="art" href="Weapons/Trap/Closed.png"><img loading="lazy" src="Weapons/Trap/Closed.png" alt="Capture Trap"></a><div class="data"><h3>Capture Trap</h3><div class="links"><a href="Weapons/Trap/Closed.png">PNG</a><a href="Weapons/Models/Capture-Trap.glb">GLB</a><a href="Weapons/Trap/Field.png">Field</a></div></div></article>
+</div>
+<details><summary>Capture sequence</summary><div class="grid tight">
+<article><a class="art" href="Weapons/Trap/Casting.png"><img loading="lazy" src="Weapons/Trap/Casting.png" alt="Casting"></a><div class="data"><h3>Casting</h3></div></article>
+<article><a class="art" href="Weapons/Trap/Closed.png"><img loading="lazy" src="Weapons/Trap/Closed.png" alt="Closed"></a><div class="data"><h3>Closed</h3></div></article>
+<article><a class="art" href="Weapons/Trap/Field.png"><img loading="lazy" src="Weapons/Trap/Field.png" alt="Field"></a><div class="data"><h3>Field</h3></div></article>
+<article><a class="art" href="Weapons/Trap/Open.png"><img loading="lazy" src="Weapons/Trap/Open.png" alt="Open"></a><div class="data"><h3>Open</h3></div></article>
+<article><a class="art" href="Weapons/Trap/Opening.png"><img loading="lazy" src="Weapons/Trap/Opening.png" alt="Opening"></a><div class="data"><h3>Opening</h3></div></article>
+<article><a class="art" href="Weapons/Trap/Rejected.png"><img loading="lazy" src="Weapons/Trap/Rejected.png" alt="Rejected"></a><div class="data"><h3>Rejected</h3></div></article>
+<article><a class="art" href="Weapons/Trap/Sealed.png"><img loading="lazy" src="Weapons/Trap/Sealed.png" alt="Sealed"></a><div class="data"><h3>Sealed</h3></div></article>
+<article><a class="art" href="Weapons/Trap/Sealing.png"><img loading="lazy" src="Weapons/Trap/Sealing.png" alt="Sealing"></a><div class="data"><h3>Sealing</h3></div></article>
+</div></details>
+<details><summary>Beam effects and sights</summary><div class="grid tight">
+<article><a class="art" href="Weapons/Effects/Amber-Contact.png"><img loading="lazy" src="Weapons/Effects/Amber-Contact.png" alt="Amber Contact"></a><div class="data"><h3>Amber Contact</h3></div></article>
+<article><a class="art" href="Weapons/Effects/Amber-Overdrive.png"><img loading="lazy" src="Weapons/Effects/Amber-Overdrive.png" alt="Amber Overdrive"></a><div class="data"><h3>Amber Overdrive</h3></div></article>
+<article><a class="art" href="Weapons/Effects/Amber-Stream.png"><img loading="lazy" src="Weapons/Effects/Amber-Stream.png" alt="Amber Stream"></a><div class="data"><h3>Amber Stream</h3></div></article>
+<article><a class="art" href="Weapons/Effects/Beam-Junction.png"><img loading="lazy" src="Weapons/Effects/Beam-Junction.png" alt="Beam Junction"></a><div class="data"><h3>Beam Junction</h3></div></article>
+<article><a class="art" href="Weapons/Effects/Blue-Maw-Bite.png"><img loading="lazy" src="Weapons/Effects/Blue-Maw-Bite.png" alt="Blue Maw Bite"></a><div class="data"><h3>Blue Maw Bite</h3></div></article>
+<article><a class="art" href="Weapons/Effects/Cannon-Firing.png"><img loading="lazy" src="Weapons/Effects/Cannon-Firing.png" alt="Cannon Firing"></a><div class="data"><h3>Cannon Firing</h3></div></article>
+<article><a class="art" href="Weapons/Effects/Crossed-Beam-Blast.png"><img loading="lazy" src="Weapons/Effects/Crossed-Beam-Blast.png" alt="Crossed Beam Blast"></a><div class="data"><h3>Crossed Beam Blast</h3></div></article>
+<article><a class="art" href="Weapons/Effects/Cyan-Contact.png"><img loading="lazy" src="Weapons/Effects/Cyan-Contact.png" alt="Cyan Contact"></a><div class="data"><h3>Cyan Contact</h3></div></article>
+<article><a class="art" href="Weapons/Effects/Cyan-Overdrive.png"><img loading="lazy" src="Weapons/Effects/Cyan-Overdrive.png" alt="Cyan Overdrive"></a><div class="data"><h3>Cyan Overdrive</h3></div></article>
+<article><a class="art" href="Weapons/Effects/Cyan-Stream.png"><img loading="lazy" src="Weapons/Effects/Cyan-Stream.png" alt="Cyan Stream"></a><div class="data"><h3>Cyan Stream</h3></div></article>
+<article><a class="art" href="Weapons/Effects/Damage.png"><img loading="lazy" src="Weapons/Effects/Damage.png" alt="Damage"></a><div class="data"><h3>Damage</h3></div></article>
+<article><a class="art" href="Weapons/Effects/Dual-Cannons.png"><img loading="lazy" src="Weapons/Effects/Dual-Cannons.png" alt="Dual Cannons"></a><div class="data"><h3>Dual Cannons</h3></div></article>
+<article><a class="art" href="Weapons/Effects/Regent-Laser.png"><img loading="lazy" src="Weapons/Effects/Regent-Laser.png" alt="Regent Laser"></a><div class="data"><h3>Regent Laser</h3></div></article>
+<article><a class="art" href="Weapons/Effects/Reticle-Aim.png"><img loading="lazy" src="Weapons/Effects/Reticle-Aim.png" alt="Reticle Aim"></a><div class="data"><h3>Reticle Aim</h3></div></article>
+<article><a class="art" href="Weapons/Effects/Reticle-Fire.png"><img loading="lazy" src="Weapons/Effects/Reticle-Fire.png" alt="Reticle Fire"></a><div class="data"><h3>Reticle Fire</h3></div></article>
+<article><a class="art" href="Weapons/Effects/Reticle-Lock.png"><img loading="lazy" src="Weapons/Effects/Reticle-Lock.png" alt="Reticle Lock"></a><div class="data"><h3>Reticle Lock</h3></div></article>
+<article><a class="art" href="Weapons/Effects/Reticle-Scan.png"><img loading="lazy" src="Weapons/Effects/Reticle-Scan.png" alt="Reticle Scan"></a><div class="data"><h3>Reticle Scan</h3></div></article>
+</div></details>
+<details><summary>Enemy attacks</summary><div class="grid tight">
+<article><a class="art" href="Weapons/Attacks/Ash-King-Twin-lasers.png"><img loading="lazy" src="Weapons/Attacks/Ash-King-Twin-lasers.png" alt="Ash King Twin lasers"></a><div class="data"><h3>Ash King Twin lasers</h3></div></article>
+<article><a class="art" href="Weapons/Attacks/Blue-Maw-Bite.png"><img loading="lazy" src="Weapons/Attacks/Blue-Maw-Bite.png" alt="Blue Maw Bite"></a><div class="data"><h3>Blue Maw Bite</h3></div></article>
+<article><a class="art" href="Weapons/Attacks/Cinder-Queen-Firestorm.png"><img loading="lazy" src="Weapons/Attacks/Cinder-Queen-Firestorm.png" alt="Cinder Queen Firestorm"></a><div class="data"><h3>Cinder Queen Firestorm</h3></div></article>
+<article><a class="art" href="Weapons/Attacks/Gazer-Eye-pulse.png"><img loading="lazy" src="Weapons/Attacks/Gazer-Eye-pulse.png" alt="Gazer Eye pulse"></a><div class="data"><h3>Gazer Eye pulse</h3></div></article>
+<article><a class="art" href="Weapons/Attacks/Gravewarden-Shield-slam.png"><img loading="lazy" src="Weapons/Attacks/Gravewarden-Shield-slam.png" alt="Gravewarden Shield slam"></a><div class="data"><h3>Gravewarden Shield slam</h3></div></article>
+<article><a class="art" href="Weapons/Attacks/Hollow-Stag-Gore.png"><img loading="lazy" src="Weapons/Attacks/Hollow-Stag-Gore.png" alt="Hollow Stag Gore"></a><div class="data"><h3>Hollow Stag Gore</h3></div></article>
+<article><a class="art" href="Weapons/Attacks/Mandonlax-Bile-Surge.png"><img loading="lazy" src="Weapons/Attacks/Mandonlax-Bile-Surge.png" alt="Mandonlax Bile Surge"></a><div class="data"><h3>Mandonlax Bile Surge</h3></div></article>
+<article><a class="art" href="Weapons/Attacks/Pale-Widow-Web-snare.png"><img loading="lazy" src="Weapons/Attacks/Pale-Widow-Web-snare.png" alt="Pale Widow Web snare"></a><div class="data"><h3>Pale Widow Web snare</h3></div></article>
+<article><a class="art" href="Weapons/Attacks/Ratchet-Maw-Arc-Surge.png"><img loading="lazy" src="Weapons/Attacks/Ratchet-Maw-Arc-Surge.png" alt="Ratchet Maw Arc Surge"></a><div class="data"><h3>Ratchet Maw Arc Surge</h3></div></article>
+<article><a class="art" href="Weapons/Attacks/Wailer-Howl.png"><img loading="lazy" src="Weapons/Attacks/Wailer-Howl.png" alt="Wailer Howl"></a><div class="data"><h3>Wailer Howl</h3></div></article>
+<article><a class="art" href="Weapons/Attacks/Wire-Oracle-Arc-flash.png"><img loading="lazy" src="Weapons/Attacks/Wire-Oracle-Arc-flash.png" alt="Wire Oracle Arc flash"></a><div class="data"><h3>Wire Oracle Arc flash</h3></div></article>
+</div></details>
+<details><summary>Original trap</summary><div class="grid tight">
+<article><a class="art" href="Weapons/Legacy/Trap-Capture.png"><img loading="lazy" src="Weapons/Legacy/Trap-Capture.png" alt="Trap Capture"></a><div class="data"><h3>Trap Capture</h3></div></article>
+<article><a class="art" href="Weapons/Legacy/Trap-Closed.png"><img loading="lazy" src="Weapons/Legacy/Trap-Closed.png" alt="Trap Closed"></a><div class="data"><h3>Trap Closed</h3></div></article>
+<article><a class="art" href="Weapons/Legacy/Trap-Miss.png"><img loading="lazy" src="Weapons/Legacy/Trap-Miss.png" alt="Trap Miss"></a><div class="data"><h3>Trap Miss</h3></div></article>
+<article><a class="art" href="Weapons/Legacy/Trap-Open.png"><img loading="lazy" src="Weapons/Legacy/Trap-Open.png" alt="Trap Open"></a><div class="data"><h3>Trap Open</h3></div></article>
+</div></details>
+<h2 id="sound">Sound effects</h2><p>35 rendered cues at 48 kHz. Select a name to open its WAV file.</p>
+<div class="sound">
+<div class="cue"><div><a href="Sound/Rendered/apparition.wav">Apparition</a><small>1.32 s</small></div><audio controls preload="none" aria-label="Apparition" src="Sound/Rendered/apparition.wav"></audio></div>
+<div class="cue"><div><a href="Sound/Rendered/arc-pulse.wav">Arc pulse</a><small>0.23 s</small></div><audio controls preload="none" aria-label="Arc pulse" src="Sound/Rendered/arc-pulse.wav"></audio></div>
+<div class="cue"><div><a href="Sound/Rendered/arcade-warning.wav">Arcade warning</a><small>0.63 s</small></div><audio controls preload="none" aria-label="Arcade warning" src="Sound/Rendered/arcade-warning.wav"></audio></div>
+<div class="cue"><div><a href="Sound/Rendered/backfeed.wav">Backfeed</a><small>0.62 s</small></div><audio controls preload="none" aria-label="Backfeed" src="Sound/Rendered/backfeed.wav"></audio></div>
+<div class="cue"><div><a href="Sound/Rendered/beam-start.wav">Beam start</a><small>3.55 s</small></div><audio controls preload="none" aria-label="Beam start" src="Sound/Rendered/beam-start.wav"></audio></div>
+<div class="cue"><div><a href="Sound/Rendered/beam-sustain.wav">Beam sustain</a><small>1.47 s</small></div><audio controls preload="none" aria-label="Beam sustain" src="Sound/Rendered/beam-sustain.wav"></audio></div>
+<div class="cue"><div><a href="Sound/Rendered/bile.wav">Bile</a><small>0.46 s</small></div><audio controls preload="none" aria-label="Bile" src="Sound/Rendered/bile.wav"></audio></div>
+<div class="cue"><div><a href="Sound/Rendered/blast.wav">Blast</a><small>1.92 s</small></div><audio controls preload="none" aria-label="Blast" src="Sound/Rendered/blast.wav"></audio></div>
+<div class="cue"><div><a href="Sound/Rendered/boss.wav">Boss</a><small>5.42 s</small></div><audio controls preload="none" aria-label="Boss" src="Sound/Rendered/boss.wav"></audio></div>
+<div class="cue"><div><a href="Sound/Rendered/break.wav">Break</a><small>2.72 s</small></div><audio controls preload="none" aria-label="Break" src="Sound/Rendered/break.wav"></audio></div>
+<div class="cue"><div><a href="Sound/Rendered/capture.wav">Capture</a><small>0.53 s</small></div><audio controls preload="none" aria-label="Capture" src="Sound/Rendered/capture.wav"></audio></div>
+<div class="cue"><div><a href="Sound/Rendered/charge.wav">Charge</a><small>2.97 s</small></div><audio controls preload="none" aria-label="Charge" src="Sound/Rendered/charge.wav"></audio></div>
+<div class="cue"><div><a href="Sound/Rendered/flee.wav">Flee</a><small>0.76 s</small></div><audio controls preload="none" aria-label="Flee" src="Sound/Rendered/flee.wav"></audio></div>
+<div class="cue"><div><a href="Sound/Rendered/gear.wav">Gear</a><small>0.90 s</small></div><audio controls preload="none" aria-label="Gear" src="Sound/Rendered/gear.wav"></audio></div>
+<div class="cue"><div><a href="Sound/Rendered/impact.wav">Impact</a><small>0.50 s</small></div><audio controls preload="none" aria-label="Impact" src="Sound/Rendered/impact.wav"></audio></div>
+<div class="cue"><div><a href="Sound/Rendered/laser.wav">Laser</a><small>0.47 s</small></div><audio controls preload="none" aria-label="Laser" src="Sound/Rendered/laser.wav"></audio></div>
+<div class="cue"><div><a href="Sound/Rendered/miss.wav">Miss</a><small>0.82 s</small></div><audio controls preload="none" aria-label="Miss" src="Sound/Rendered/miss.wav"></audio></div>
+<div class="cue"><div><a href="Sound/Rendered/original-miss.wav">Original miss</a><small>0.28 s</small></div><audio controls preload="none" aria-label="Original miss" src="Sound/Rendered/original-miss.wav"></audio></div>
+<div class="cue"><div><a href="Sound/Rendered/original-throw.wav">Original throw</a><small>0.85 s</small></div><audio controls preload="none" aria-label="Original throw" src="Sound/Rendered/original-throw.wav"></audio></div>
+<div class="cue"><div><a href="Sound/Rendered/original-trap.wav">Original trap</a><small>2.23 s</small></div><audio controls preload="none" aria-label="Original trap" src="Sound/Rendered/original-trap.wav"></audio></div>
+<div class="cue"><div><a href="Sound/Rendered/parry.wav">Parry</a><small>0.30 s</small></div><audio controls preload="none" aria-label="Parry" src="Sound/Rendered/parry.wav"></audio></div>
+<div class="cue"><div><a href="Sound/Rendered/peek.wav">Peek</a><small>2.47 s</small></div><audio controls preload="none" aria-label="Peek" src="Sound/Rendered/peek.wav"></audio></div>
+<div class="cue"><div><a href="Sound/Rendered/rush.wav">Rush</a><small>4.77 s</small></div><audio controls preload="none" aria-label="Rush" src="Sound/Rendered/rush.wav"></audio></div>
+<div class="cue"><div><a href="Sound/Rendered/sample.wav">Sample</a><small>0.26 s</small></div><audio controls preload="none" aria-label="Sample" src="Sound/Rendered/sample.wav"></audio></div>
+<div class="cue"><div><a href="Sound/Rendered/scan-high.wav">Scan high</a><small>0.09 s</small></div><audio controls preload="none" aria-label="Scan high" src="Sound/Rendered/scan-high.wav"></audio></div>
+<div class="cue"><div><a href="Sound/Rendered/scan-low.wav">Scan low</a><small>0.09 s</small></div><audio controls preload="none" aria-label="Scan low" src="Sound/Rendered/scan-low.wav"></audio></div>
+<div class="cue"><div><a href="Sound/Rendered/scan-medium.wav">Scan medium</a><small>0.09 s</small></div><audio controls preload="none" aria-label="Scan medium" src="Sound/Rendered/scan-medium.wav"></audio></div>
+<div class="cue"><div><a href="Sound/Rendered/short.wav">Short</a><small>0.51 s</small></div><audio controls preload="none" aria-label="Short" src="Sound/Rendered/short.wav"></audio></div>
+<div class="cue"><div><a href="Sound/Rendered/spark.wav">Spark</a><small>0.55 s</small></div><audio controls preload="none" aria-label="Spark" src="Sound/Rendered/spark.wav"></audio></div>
+<div class="cue"><div><a href="Sound/Rendered/stun.wav">Stun</a><small>0.67 s</small></div><audio controls preload="none" aria-label="Stun" src="Sound/Rendered/stun.wav"></audio></div>
+<div class="cue"><div><a href="Sound/Rendered/throw.wav">Throw</a><small>0.67 s</small></div><audio controls preload="none" aria-label="Throw" src="Sound/Rendered/throw.wav"></audio></div>
+<div class="cue"><div><a href="Sound/Rendered/trap-cycle.wav">Trap cycle</a><small>2.75 s</small></div><audio controls preload="none" aria-label="Trap cycle" src="Sound/Rendered/trap-cycle.wav"></audio></div>
+<div class="cue"><div><a href="Sound/Rendered/trap.wav">Trap</a><small>2.20 s</small></div><audio controls preload="none" aria-label="Trap" src="Sound/Rendered/trap.wav"></audio></div>
+<div class="cue"><div><a href="Sound/Rendered/warning.wav">Warning</a><small>0.81 s</small></div><audio controls preload="none" aria-label="Warning" src="Sound/Rendered/warning.wav"></audio></div>
+<div class="cue"><div><a href="Sound/Rendered/wound.wav">Wound</a><small>0.54 s</small></div><audio controls preload="none" aria-label="Wound" src="Sound/Rendered/wound.wav"></audio></div>
+</div>
+<details><summary>Originals · MP3</summary>
+<div class="sound">
+<div class="cue"><div><a href="Sound/Originals/charge.mp3">Charge</a><small>MP3</small></div><audio controls preload="none" aria-label="Charge" src="Sound/Originals/charge.mp3"></audio></div>
+<div class="cue"><div><a href="Sound/Originals/dffdv-monster-warrior-roar-195877.mp3">Dffdv monster warrior roar 195877</a><small>MP3</small></div><audio controls preload="none" aria-label="Dffdv monster warrior roar 195877" src="Sound/Originals/dffdv-monster-warrior-roar-195877.mp3"></audio></div>
+<div class="cue"><div><a href="Sound/Originals/dragon-studio-colossal-dragon-roar-329856.mp3">Dragon studio colossal dragon roar 329856</a><small>MP3</small></div><audio controls preload="none" aria-label="Dragon studio colossal dragon roar 329856" src="Sound/Originals/dragon-studio-colossal-dragon-roar-329856.mp3"></audio></div>
+<div class="cue"><div><a href="Sound/Originals/freesound_community-low-monster-roar-97413.mp3">Freesound_community low monster roar 97413</a><small>MP3</small></div><audio controls preload="none" aria-label="Freesound_community low monster roar 97413" src="Sound/Originals/freesound_community-low-monster-roar-97413.mp3"></audio></div>
+</div>
+</details>
+<details><summary>Runtime · MP3</summary>
+<div class="sound">
+<div class="cue"><div><a href="Sound/Runtime/charge.mp3">Charge</a><small>MP3</small></div><audio controls preload="none" aria-label="Charge" src="Sound/Runtime/charge.mp3"></audio></div>
+<div class="cue"><div><a href="Sound/Runtime/dragon.mp3">Dragon</a><small>MP3</small></div><audio controls preload="none" aria-label="Dragon" src="Sound/Runtime/dragon.mp3"></audio></div>
+<div class="cue"><div><a href="Sound/Runtime/low.mp3">Low</a><small>MP3</small></div><audio controls preload="none" aria-label="Low" src="Sound/Runtime/low.mp3"></audio></div>
+<div class="cue"><div><a href="Sound/Runtime/warrior.mp3">Warrior</a><small>MP3</small></div><audio controls preload="none" aria-label="Warrior" src="Sound/Runtime/warrior.mp3"></audio></div>
+</div>
+</details>
+<footer id="files"><small>Source files</small><div class="foot"><a href="../ASSETS.md">Read me</a><a href="inventory.csv">Inventory</a><a href="Sound/cue-map.json">Cue map</a><a href="Source/Integrated/Trap.patch">Trap patch</a><a href="../SHA256SUMS">Checksums</a></div><p>Static models freeze one appearance. The source modules contain the original procedural geometry, movement and audio parameters.</p></footer>
+<script>
+// Ghost Scanner • tethered capture cartridge. Same timeline for solo, AR and co-op.
+const {sin,cos,PI,min,max}=Math, tau=2*PI
+const sat=t=>max(0,min(1,t))
+const ease=t=>{t=sat(t);return t*t*(3-2*t)}
+const lerp=(a,b,t)=>a+(b-a)*t
+const fract=x=>x-Math.floor(x)
+const reduced=globalThis.matchMedia?.('(prefers-reduced-motion: reduce)')
+function trapFrame(g){
+ const live=g.state==='trap',t=max(0,live?g.age:g.shot?.age??0),fail=!live&&t>=.55
+ const travel=live?1:ease(t/.55)*(1-ease((t-.95)/.45))
+ const door=live?ease(t/.205)*(1-ease((t-1.665)/.235)):fail?.26*sin(PI*sat((t-.55)/.38)):0
+ const power=live?ease((t-.06)/.22)*(1-ease((t-1.51)/.32)):0
+ return {t,live,fail,door,travel,power,sealed:live&&t>=1.9}
+}
+function poly(c,pts,color,edge,width=1){
+ c.beginPath();for(let j=0;j<pts.length;j+=2)c.lineTo(pts[j],pts[j+1]);c.closePath()
+ c.fillStyle=color;c.fill()
+ if(edge){c.strokeStyle=edge;c.lineWidth=width;c.stroke()}
+}
+function line(c,x,y,X,Y,color,width=1){
+ c.beginPath();c.moveTo(x,y);c.lineTo(X,Y);c.strokeStyle=color;c.lineWidth=width;c.stroke()
+}
+function ellipse(c,x,y,a,b,color,edge,width=1){
+ c.beginPath();c.ellipse(x,y,a,b,0,0,tau);c.fillStyle=color;c.fill()
+ if(edge){c.strokeStyle=edge;c.lineWidth=width;c.stroke()}
+}
+function bloom(c,x,y,r,tint,strength=1){
+ if(r<.1||strength<=0)return
+ const grad=c.createRadialGradient(x,y,0,x,y,r)
+ grad.addColorStop(0,'#ffffff');grad.addColorStop(.14,tint);grad.addColorStop(1,tint+'00')
+ c.save();c.globalAlpha*=strength;c.fillStyle=grad;c.fillRect(x-r,y-r,r*2,r*2);c.restore()
+}
+function alloy(c,y,h,light,mid,dark){
+ const g=c.createLinearGradient(0,y,0,y+h)
+ g.addColorStop(0,light);g.addColorStop(.17,mid);g.addColorStop(.84,dark);g.addColorStop(1,mid);return g
+}
+// Both leaves pivot around the long rails. Their projected depth changes sign
+// past vertical, exposing the luminous underside as they lock open.
+function lid(c,back,q){
+ const h=back?-15:2,side=back?1:-1,a=q.door*1.98
+ const dx=-side*9*cos(a),dy=side*8.5*cos(a)-20*sin(a),x=back?-30:-48
+ const col=q.fail?'#ff513b':q.sealed?'#64fcc2':'#98eaff'
+ c.save();c.translate(x,h)
+ const metal=alloy(c,min(0,dy),Math.abs(dy)+2,'#cedaee','#5e6a7d','#151e2b')
+ poly(c,[0,0,94,0,94+dx,dy,dx,dy],metal,'#080916',1.6)
+ if(Math.abs(dy)>.6){
+  c.save();c.transform(1,0,dx/12,dy/12,0,0)
+  c.beginPath();c.rect(1,1,92,10);c.clip()
+  c.fillStyle='#191e29';c.fillRect(0,0,94,12)
+  if(back&&q.door>.33){
+   for(let i=0;i<8;i++)poly(c,[3+i*11,2,11+i*11,2,10+i*11,9,2+i*11,9],'#44405f','#948cac',.42)
+   line(c,2,6,92,6,col,1.4)
+  }else for(let i=-1;i<8;i++)poly(c,[i*15+1,0,i*15+9,0,i*15+2,12,i*15-6,12],'#ffb331')
+  c.restore()
+ }
+ line(c,dx,dy,94+dx,dy,'#dbe9f7',1.3)
+ line(c,0,0,94,0,'#687d8d',2)
+ for(let i=0;i<3;i++)line(c,6+i*36,0,19+i*36,0,'#121521',3.2)
+ c.restore()
+}
+function drawCartridge(c,q){
+ c.save();c.lineCap='round';c.lineJoin='round'
+ const status=q.fail?'#ff3723':q.sealed?'#4afaa1':q.live?'#fcbe4c':'#7bd3ff'
+ const rail=alloy(c,-6,24,'#758ca5','#2b3647','#0a101e')
+ // Trailing wheels, raised grip and cable socket
+ for(const x of [-37,43])ellipse(c,x+11,12,11,8,'#03060c','#384256')
+ for(const [ink,r] of [['#070b10',6],['#8c9caf',3],['#202f3c',1.6]]){
+  line(c,-55,-1,-51,-26,ink,r);line(c,-51,-26,-79,-26,ink,r)
+ }
+ line(c,-59,-26,-78,-26,'#090b12',8);line(c,-59,-28,-78,-28,'#46516a',1.4)
+ for(let x=-77;x<-59;x+=3)line(c,x,-28,x,-24,'#293844',.8)
+ poly(c,[-63,-4,-41,-18,56,-18,71,-13,71,9,52,22,-62,21],rail,'#050813',2)
+ poly(c,[48,1,71,-13,71,9,48,22],'#141824','#6d748d')
+ poly(c,[53,3,68,-6,68,6,53,15],'#02050d','#3a485d')
+ for(let i=0;i<5;i++)line(c,54+i*3,5-i*1.8,54+i*3,12-i*1.8,'#607089',1.15)
+ poly(c,[-63,0,-41,-18,58,-18,71,-13,49,3,-62,3],'#303547','#8794a4')
+ poly(c,[-49,2,-31,-15,65,-15,46,2],q.live?'#faedff':q.fail?'#e43c29':'#070814','#848b9a')
+ lid(c,true,q)
+ if(q.power>.01){
+  c.save();c.globalCompositeOperation='lighter'
+  bloom(c,5,-6,36,'#bb84ff',q.power);c.restore()
+ }
+ lid(c,false,q)
+ poly(c,[-63,2,49,2,49,21,-63,21],rail,'#040712',1.35)
+ line(c,-62,2,48,2,'#93a8c2',1.3)
+ for(const x of [-50,32]){
+  ellipse(c,x,20,10,9,'#060913','#293046',1.4)
+  ellipse(c,x,20,6,5.5,'#283448','#718099')
+  ellipse(c,x,20,2.6,2.4,'#060a17','#919eb2',.8)
+ }
+ for(let j=0;j<4;j++)line(c,-60,6+j*2.1,-44,6+j*2.1,'#030510',1.3)
+ poly(c,[-37,4,20,4,20,19,-37,19],alloy(c,4,15,'#c3cbd4','#8390a2','#465266'),'#1a202d')
+ for(let x of [-34,17])for(let y of [6.5,16])ellipse(c,x,y,1.1,1.1,'#1c2635','#c9d4e8',.38)
+ c.fillStyle='#091124';c.fillRect(-29,7,31,9)
+ for(let i=0;i<8;i++){
+  c.fillStyle=i<(q.sealed?8:q.live?1+7*sat(q.t/1.82):q.fail?8:2)?status:'#273444'
+  c.fillRect(-27+i*3.5,9,2.1,5)
+ }
+ ellipse(c,9,11.5,5,5,'#1d2533','#a6b4c6')
+ ellipse(c,9,11.5,2.9,2.9,status);bloom(c,9,11.5,9,status,.64)
+ line(c,26,8,43,8,'#070913',6);line(c,26,7,43,7,'#db6547',2)
+ line(c,-67,9,-61,9,'#beb5b2',6)
+ c.restore()
+}
+function arc(c,ax,ay,bx,by,seed,t,strength){
+ const dx=bx-ax,dy=by-ay,n=Math.hypot(dx,dy)||1
+ c.beginPath();c.moveTo(ax,ay)
+ for(let j=1;j<14;j++){
+  const u=j/14,k=strength*sin(PI*u)*(sin(seed*8+u*31+t*18)+.72*cos(seed+u*87-t*13))
+  c.lineTo(ax+dx*u+k*dy/n,ay+dy*u-k*dx/n)
+ }
+ c.lineTo(bx,by)
+ for(const [ink,r] of [['#514dff44',7],['#3e98fec0',3],['#defbff',1]]){c.lineWidth=r;c.strokeStyle=ink;c.stroke()}
+}
+function funnel(c,q,h,w,quiet){
+ const t=quiet?.57:q.t,p=q.power,L=min(h*.63,628)*p,R=min(w*.385,233)*p
+ if(p<.005)return
+ c.save();c.globalCompositeOperation='lighter';c.globalAlpha=p
+ const field=c.createLinearGradient(0,-L,0,0)
+ for(let [i,k] of [[0,'#9b46ff00'],[.35,'#7465ef30'],[.78,'#ce82ff82'],[1,'#fff1ffff']])field.addColorStop(i,k)
+ poly(c,[-R,-L,R,-L,24,0,-24,0],field)
+ for(let j=0;j<9;j++){
+  const v=(j-4)/4
+  line(c,18*v,0,v*R,-L,field,1.1)
+ }
+ for(let j=0;j<32;j++){
+  let u=1-fract(j*.618+t*.73),a=t*6+j*2.4+u*8,x=(18+R*u*.86)*cos(a),y=-L*u
+  line(c,x,y,x*.95,y+7,'#ddf5ffb5',1.55)
+ }
+ for(let i=0;i<4;i++){
+  const sign=i%2?1:-1,span=i<2?1:.54
+  arc(c,sign*15,-2,sign*(.42+.23*sin(i+t*2))*R*span,-L*span*(.73+.13*cos(i+4*t)),i,t,7)
+  arc(c,sign*21,2,sign*(78+span*57),23+17*sin(i+4*t),i+9,t,5)
+ }
+ bloom(c,0,-19,88,'#6744ff',.57);bloom(c,0,-31,61,'#df72ff',.54);bloom(c,0,-9,26,'#ffffff',.69)
+ c.restore()
+}
+function deploy(c,g,w,h,foot){
+ const q=trapFrame(g),k=q.travel,quiet=!!reduced?.matches
+ const floor=foot?.y??h*.8,tx=foot?.x??w*.5
+ if(![floor,tx,w,h].every(Number.isFinite)||w<=0||h<=0)return
+ const x=lerp(41,tx,k),ground=lerp(h-86,floor,k)
+ const hop=quiet?0:h*.052*sin(PI*k)
+ const scale=min(w/188,h/165,max(.66,min(1.46,min(w,h)/357)))*lerp(1.17,1,k)
+ const y=ground-hop,angle=quiet?0:-.23*(1-k)+.06*sin(k*tau)
+ c.save();c.lineJoin='round';c.lineCap='round'
+ c.translate(x,y);c.rotate(angle)
+ // Anchor the tether to the rear socket even during a missed throw.
+ const socket=-67*scale
+ for(const [r,col] of [[6,'#050713'],[3.4,'#374154'],[1,'#6e7890']]){
+  c.beginPath();c.moveTo(socket,9*scale)
+  c.bezierCurveTo(socket-57,12+hop,socket-35,44+hop,-x-18,50+hop)
+  c.strokeStyle=col;c.lineWidth=r*scale;c.stroke()
+ }
+ c.save();c.scale(scale,scale)
+ ellipse(c,0,26+hop/scale,86,8,'#05071778')
+ drawCartridge(c,q)
+ c.restore()
+ if(q.power>.001)funnel(c,q,max(0,y-16),w,quiet)
+ if(q.fail)bloom(c,0,0,58*scale,'#ff3019',.37)
+ if(q.sealed){
+  let a=sat((q.t-1.9)/.35)
+  c.save();c.globalAlpha=1-a;c.globalCompositeOperation='lighter'
+  if(!quiet)ellipse(c,0,8,scale*(65+85*a),scale*(11+19*a),'#8888ff0d','#95fff5',1.5)
+  bloom(c,8*scale,11*scale,32*scale,'#59ffc1',.58);c.restore()
+ }
+ c.restore()
+}
+// Voice schedule uses the same time origin as the game's throw, trap and miss events.
+function trapSound(id,pulse){
+ const p=pulse
+ if(id==='throw'){
+  p('noise',2800,420,.095,.46)
+  p('triangle',135,51,.14,.42)
+  p('noise',310,1780,.54,.34,.025)
+  for(let j=0;j<6;j++)p('noise',810-j*49,165,.061,.14+j*.024,.075+j*.081)
+  p('sine',112,36,.165,.45,.477)
+ }else if(id==='trap'){
+  p('noise',4090,520,.13,.57);p('triangle',174,48,.19,.34)
+  p('noise',310,2600,1.91,.49,.045);p('sine',78,318,1.67,.46,.059)
+  p('triangle',164,1240,1.47,.14,.27)
+  for(const t of [.19,.31,.59,.77,1.01,1.25,1.41])p('noise',6400,730,.139,.26,t)
+  p('noise',1970,120,1.01,.49,.81);p('sine',585,63,.43,.33,1.44)
+  p('noise',3100,240,.18,.59,1.795);p('triangle',263,50,.17,.44,1.859)
+  p('sine',99,32,.26,.59,1.892);p('sine',936,882,.134,.20,2.04)
+ }else if(id==='miss'){
+  p('noise',1310,190,.28,.45);p('triangle',241,95,.31,.34,.03)
+  p('noise',1700,420,.37,.23,.425)
+ }
+}
+
+// Field guide. No camera, no game state and no score updates.
+function previewFrame(c,t){
+ c.save()
+ c.setTransform(c.canvas.width/360,0,0,c.canvas.height/215,0,0)
+ c.clearRect(0,0,360,215)
+ if(t===null){
+  c.translate(188,117);c.scale(1.84,1.84)
+  ellipse(c,-3,25,82,8,'#0006')
+  drawCartridge(c,trapFrame({state:'hunt',shot:{age:.54}}))
+ }else{
+  const g=t<.55?{state:'stun',shot:{age:t}}:{state:'trap',age:t-.55}
+  deploy(c,g,360,215,{x:181,y:167})
+ }
+ c.restore()
+}
+function previewTrap(canvas,audio,button){
+ if(button.disabled)return
+ button.disabled=true
+ const ctx=canvas.getContext('2d'),start=performance.now()
+ audio.init();audio.play('throw')
+ let fired=false
+ function frame(now){
+  if(!canvas.isConnected||canvas.closest('[hidden]')){button.disabled=false;return}
+  const t=(now-start)*.001
+  if(!fired&&t>=.55&&t<.85){audio.play('trap');fired=true}
+  if(t>=2.8){button.disabled=false;previewFrame(ctx,null);return}
+  previewFrame(ctx,reduced?.matches?(t<.55?null:t<2.42?1.3:2.7):t)
+  requestAnimationFrame(frame)
+ }
+ requestAnimationFrame(frame)
+}
+
+const btn=document.getElementById('fire'),bar=document.getElementById('scrub'),statusLine=document.getElementById('phase')
+const canvas=document.getElementById('trapCanvas'),ctx=canvas.getContext('2d'),snd=new Audio('Sound/Rendered/trap-cycle.wav')
+let clock=0,lastPlay=null
+function show(ms,manual){
+ let seconds=ms/1000
+ if(reduced?.matches&&!manual)seconds=ms<550?0:ms<2450?1.25:2.7
+ previewFrame(ctx,seconds===0?null:seconds)
+ statusLine.value=ms===0?'Ready':ms<550?'Throw':ms<755?'Opening':ms<2215?'Capture':ms<2450?'Closing':'Sealed'
+ bar.value=ms
+}
+function stop(){
+ cancelAnimationFrame(clock);clock=0;snd.pause();btn.textContent='▶ Test trap'
+}
+function one(a){if(lastPlay&&lastPlay!==a)lastPlay.pause();lastPlay=a}
+document.querySelectorAll('audio').forEach(el=>el.onplay=()=>{stop();one(el)})
+btn.onclick=()=>{
+ if(clock){stop();return}
+ one(snd);snd.currentTime=0;snd.play().catch(()=>{});btn.textContent='Ⅱ Stop'
+ const start=performance.now()
+ function frame(now){let ms=Math.max(1,Math.min(2800,now-start));show(ms,false);if(ms>=2800)stop();else clock=requestAnimationFrame(frame)}
+ clock=requestAnimationFrame(frame)
+}
+bar.oninput=()=>{stop();show(Number(bar.value),true)};show(0,true)
+</script>

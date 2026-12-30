@@ -1,0 +1,97 @@
+{
+  "format": "Two little-endian uint32 counts (vertices, indices), 6 float32 per vertex (XYZ and normal), uint16 triangle indices. Joint ranges use index offsets.",
+  "atlas": [
+    1086,
+    1448
+  ],
+  "ranges": [
+    {
+      "parent": -1,
+      "x": 463,
+      "y": 742,
+      "z": 0,
+      "start": 0,
+      "count": 6048
+    },
+    {
+      "parent": 0,
+      "x": 544,
+      "y": 442,
+      "z": 54,
+      "start": 6048,
+      "count": 12096
+    },
+    {
+      "parent": 0,
+      "x": 377,
+      "y": 473,
+      "z": 7,
+      "start": 18144,
+      "count": 3024
+    },
+    {
+      "parent": 2,
+      "x": 213,
+      "y": 467,
+      "z": 60,
+      "start": 21168,
+      "count": 3024
+    },
+    {
+      "parent": 0,
+      "x": 683,
+      "y": 484,
+      "z": 28,
+      "start": 24192,
+      "count": 3024
+    },
+    {
+      "parent": 4,
+      "x": 855,
+      "y": 626,
+      "z": 107,
+      "start": 27216,
+      "count": 6048
+    },
+    {
+      "parent": 5,
+      "x": 805,
+      "y": 823,
+      "z": 204,
+      "start": 33264,
+      "count": 6048
+    },
+    {
+      "parent": 0,
+      "x": 258,
+      "y": 990,
+      "z": -41,
+      "start": 39312,
+      "count": 3024
+    },
+    {
+      "parent": 7,
+      "x": 190,
+      "y": 1148,
+      "z": -26,
+      "start": 42336,
+      "count": 3024
+    },
+    {
+      "parent": 0,
+      "x": 555,
+      "y": 966,
+      "z": 0,
+      "start": 45360,
+      "count": 3024
+    },
+    {
+      "parent": 9,
+      "x": 478,
+      "y": 1229,
+      "z": 6,
+      "start": 48384,
+      "count": 3024
+    }
+  ]
+}

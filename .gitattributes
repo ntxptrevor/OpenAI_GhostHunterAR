@@ -1,0 +1,26 @@
+* text=auto eol=lf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.bin binary
+*.wasm binary
+*.task binary
+*.glb binary
+*.blend binary
+*.png binary
+*.webp binary
+*.jpg binary
+*.jpeg binary
+*.woff binary
+*.woff2 binary
+*.ttf binary
+*.mp3 binary
+*.m4a binary
+*.wav binary
+*.mp4 binary
+*.mov binary
+*.zip binary
+*.pdf binary
+dist/qr/** linguist-vendored -text
+dist/vision/** linguist-vendored -text
+
+dist/*-license.txt -text

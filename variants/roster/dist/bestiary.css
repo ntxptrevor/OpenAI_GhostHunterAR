@@ -1,0 +1,36 @@
+#collection{border-color:transparent;padding:5px 9px 5px 0;background:none;min-height:44px}
+#collection:hover{color:var(--cyan)}
+.inRun .meters,.inRun #heading{display:none}
+#encounter{position:absolute;display:flex;align-items:center;justify-content:space-between;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top) + 15px);width:min(380px,40vw);padding:7px 14px;border-radius:6px;background:#040f13de;border:1px solid #c1e7ec47;font:13px Mono,monospace;letter-spacing:.045em;text-transform:uppercase}
+#encounter.threat{border-color:#ff6e40;box-shadow:0 0 19px #ff401b33}
+.round span{display:block;color:#ff905d}
+.round strong{display:block;font:700 23px/1.12 Cond;letter-spacing:.04em}
+.hearts{text-align:right;min-width:31%;color:var(--cyan)}
+.risk .hearts{color:#ff7d5c}
+.hearts i{display:block;height:6px;background:linear-gradient(90deg,currentColor var(--hp),#98c6d434 0);margin-top:5px;mask:repeating-linear-gradient(90deg,black 0 9%,transparent 9% 10%)}
+#message .loadout+.loadout{margin-top:10px}
+#message .loadout .best-icon{width:46px;height:50px;margin:0;color:var(--cyan);padding:7px}
+.specimen{position:relative;width:100%;height:clamp(176px,35dvh,330px);background:radial-gradient(ellipse at 50% 45%,var(--glow),transparent 69%),linear-gradient(#50758721 1px,transparent 1px) center/26px 26px,linear-gradient(90deg,#50758721 1px,transparent 1px) center/26px 26px,#030a0d;overflow:hidden;border-radius:7px;border:1px solid #709bad4a}
+.specimen canvas{width:100%;height:100%;touch-action:pan-y;cursor:grab}
+.specimen span{position:absolute;left:10px;top:9px;font:13px Mono;color:#e3f7f7;pointer-events:none}
+.specimen button{position:absolute;top:50%;z-index:1;width:44px;height:50px;font:32px Body;border:0;background:#03090d94;color:var(--cyan);padding-bottom:5px;transform:translateY(-50%)}
+.specimen #nextFoe{right:0}
+#slots{margin:10px 0 0;display:grid;grid-template-columns:repeat(9,1fr);gap:3px}
+#slots button{min-height:40px;min-width:0;font:15px Mono;padding:0;border:1px solid #bfe5e134;border-radius:4px}
+#slots button.chief{color:#ff905d;border-color:#fc753773}
+#slots button[aria-pressed=true]{background:var(--cyan);border-color:var(--cyan);color:#091416}
+#slots button.chief[aria-pressed=true]{background:#ff8953;border-color:#ff8953}
+#guideHint{min-height:4.5em}
+@media(max-width:1090px),(max-aspect-ratio:1/1){
+ #encounter{width:min(420px,92vw);top:calc(env(safe-area-inset-top) + 76px)}
+}
+@media(max-height:540px) and (orientation:landscape){
+ #encounter{width:clamp(230px,38vw,320px);left:45%;top:calc(env(safe-area-inset-top) + 10px);padding:3px 10px}
+ .round strong{font-size:18px}
+}
+@media(max-width:730px) and (orientation:landscape){
+ #encounter{top:calc(env(safe-area-inset-top) + 58px);left:50%}
+}
+@media(max-width:370px){
+ #collection{font-size:12px;gap:4px;padding-right:0}
+}

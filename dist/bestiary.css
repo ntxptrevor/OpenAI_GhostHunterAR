@@ -34,3 +34,6 @@
 @media(max-width:370px){
  #collection{font-size:12px;gap:4px;padding-right:0}
 }
+#slots button.special{grid-column:span 4;font:700 17px Cond;text-transform:uppercase;letter-spacing:.04em;color:#81f4fa;border-color:#5aeaf977}
+#slots button.special:last-child{grid-column:span 5}
+#slots button.special[aria-pressed=true]{background:#81f4fa;color:#061720}

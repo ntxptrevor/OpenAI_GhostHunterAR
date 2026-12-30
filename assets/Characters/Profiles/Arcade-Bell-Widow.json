@@ -1,0 +1,29 @@
+{
+  "file": "Arcade-Bell-Widow",
+  "series": "Arcade",
+  "look": {
+    "name": "Bell Widow",
+    "kind": 4,
+    "level": 4,
+    "seed": 1377323154,
+    "hue": [
+      0.96,
+      0.49,
+      0.05
+    ],
+    "accent": [
+      1,
+      0.74,
+      0.06
+    ],
+    "sub": false,
+    "final": false
+  },
+  "seed": 3,
+  "n": 10151,
+  "triangles": 18896,
+  "headStart": 10151,
+  "bodyCount": 56688,
+  "mesh": "Characters/Arcade/Arcade-Bell-Widow.glb",
+  "portrait": "Characters/Portraits/Arcade-Bell-Widow.png"
+}

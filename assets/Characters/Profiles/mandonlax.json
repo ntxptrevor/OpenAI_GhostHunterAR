@@ -1,0 +1,14 @@
+{
+  "series": "Midboss",
+  "profile": {
+    "id": "mandonlax",
+    "name": "Mandonlax",
+    "tint": "#a7fb59",
+    "attack": "Bile surge",
+    "tip": "The first form of the solo mid-boss. Release the cannon on the warning. Fire again as soon as the ring fades."
+  },
+  "skin": 0,
+  "portrait": "Characters/Portraits/mandonlax.webp",
+  "mesh": "Characters/Midboss/shell.bin",
+  "rig": "Characters/Midboss/joints.json"
+}

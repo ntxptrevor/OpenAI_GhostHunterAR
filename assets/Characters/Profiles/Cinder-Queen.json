@@ -1,0 +1,35 @@
+{
+  "file": "Cinder-Queen",
+  "series": "Campaign",
+  "index": 5,
+  "seed": 14509,
+  "skin": {
+    "tint": [
+      1,
+      0.28124099893897186,
+      0.17041666081350518
+    ],
+    "color": "#ff5027",
+    "pattern": 2,
+    "vein": 17.182210753206164,
+    "variant": 2
+  },
+  "profile": {
+    "id": "queen",
+    "name": "Cinder Queen",
+    "height": 2.95,
+    "hold": 4.6,
+    "pace": 1.85,
+    "attack": "Firestorm",
+    "delay": 2.45,
+    "damage": 21,
+    "tint": "#ff5027",
+    "boss": true,
+    "tip": "Hot spines fan out before a barrage. Sustain the beam through the warning to deflect the fire."
+  },
+  "n": 6703,
+  "triangles": 9932,
+  "mesh": "Characters/Campaign/Cinder-Queen.glb",
+  "portrait": "Characters/Portraits/Cinder-Queen.png",
+  "wave": 6
+}

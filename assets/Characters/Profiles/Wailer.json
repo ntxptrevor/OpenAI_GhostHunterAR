@@ -1,0 +1,34 @@
+{
+  "file": "Wailer",
+  "series": "Campaign",
+  "index": 0,
+  "seed": 14509,
+  "skin": {
+    "tint": [
+      0.37483716406074225,
+      0.8286946228992413,
+      0.8629972425778123
+    ],
+    "color": "#58deea",
+    "pattern": 2,
+    "vein": 10.002158524468541,
+    "variant": 0
+  },
+  "profile": {
+    "id": "wailer",
+    "name": "Wailer",
+    "height": 1.78,
+    "hold": 1.8,
+    "pace": 1,
+    "attack": "Howl",
+    "delay": 6,
+    "damage": 8,
+    "tint": "#58deea",
+    "tip": "A drifting shroud. Keep the chest in the crosshair to stop its howl."
+  },
+  "n": 6736,
+  "triangles": 13208,
+  "mesh": "Characters/Campaign/Wailer.glb",
+  "portrait": "Characters/Portraits/Wailer.png",
+  "wave": 1
+}
